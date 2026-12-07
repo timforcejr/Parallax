@@ -1,0 +1,65 @@
+{
+  "display_notes": {
+    "n_changed": 1,
+    "note": "reading notes drop the word 'unsure' and the 6 notes left as fragments are reworded as plain sentences (NOTE_REWRITES); contributed note tail fixed; text only",
+    "script": "src/examples_view.py --relabel"
+  },
+  "git_sha": "79fbc9d16e026cb59ebfef30a2dbce0493645a90",
+  "inputs": {
+    "models/align/W_zhmod_to_enmod.npz": "d09208366835dd0ccad1a56154b99cc90de8d6260f38eb495d9a8e0b77255ffa",
+    "models/era/enmod/full.kv": "b233b4c44685006e5886f0d170f016a5bf8b2298d03fae897e9eb10cc1533bb8",
+    "models/era/enmod/full.kv.vectors.npy": "941341590a44d8cba3e5925adf2b788b3963318f2e774fc695b4e0032651dbe2",
+    "models/zh/zhmod/full.kv": "df8f6fc9be94590ce0a3e66337f599b05aba47014d86d2a4b92fd4b092d0c590",
+    "models/zh/zhmod/full.kv.vectors.npy": "a02eb51a4e70516510f96d580fd41f588710fd206437d2543a6ffe78e080ccd3",
+    "examples_for_review/examples_en_zh.csv": "50230189501185d0cc816ae525b05949439cb3b3f8177c28fe26847eb789cc17"
+  },
+  "label": "native-speaker reviewed",
+  "library_versions": {
+    "gensim": "4.4.0",
+    "jieba": "0.42.1",
+    "numpy": "2.4.6",
+    "scipy": "1.17.1",
+    "sentence_transformers": "6.2.0",
+    "sklearn": "1.9.1",
+    "torch": "2.14.1+cu132",
+    "umap": "0.6.0"
+  },
+  "n_points": 1886,
+  "output": "examples_en_zh.json",
+  "params": {
+    "ae_epochs": 200,
+    "k_nbr": 10,
+    "n_pick": 5,
+    "skip_top": 100,
+    "tsne_perplexity": 15,
+    "umap_min_dist": 0.1,
+    "umap_n_neighbors": 15
+  },
+  "relabel": {
+    "n_replaced": 1,
+    "note": "label text only; native speakers reviewed every example sentence",
+    "script": "src/examples_view.py --relabel"
+  },
+  "script": "src/examples_view.py",
+  "seeds": {
+    "autoencoder": 0,
+    "shown": 0,
+    "tsne": [
+      0,
+      1,
+      2
+    ],
+    "umap": [
+      0,
+      1,
+      2
+    ]
+  },
+  "start_git_dirty": true,
+  "start_git_hash": "79fbc9d16e026cb59ebfef30a2dbce0493645a90",
+  "start_source_blobs": {
+    "src/examples_view.py": "c0c1981c23012e1f335d74d226795f0a4150c058",
+    "src/provstamp.py": "45d2fc79149f236f1ad8e5e9a170874dfc955dc1"
+  },
+  "start_time_utc": "2026-12-05T14:28:46.348125+00:00"
+}

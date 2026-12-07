@@ -1,0 +1,19 @@
+{
+ "source": "outputs/eval/scorer_wint8_fidelity.json",
+ "candidate": "C1_wint8_pc",
+ "gate": {
+  "max_abs_delta": 0.003686999999999996,
+  "picks_unchanged": true,
+  "verdict": "PASS"
+ },
+ "summary": {
+  "max_abs_delta": 0.003686999999999996,
+  "mean_abs_delta": 0.0011014396551724136,
+  "n_pairs": 232,
+  "spearman_all": 0.9998971725329574
+ },
+ "hi_off_above_faithful_median": {
+  "offline": 3,
+  "live": 2
+ }
+}

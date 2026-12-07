@@ -1,0 +1,29 @@
+# Python 3.11: python -m pip install -r requirements.txt
+# The contextual (transformer) pass has its own list: requirements-ctx.txt
+
+# embeddings, alignment, measurement
+gensim>=4.4
+numpy>=2.0
+scipy>=1.13
+scikit-learn>=1.5
+pandas>=2.2
+faiss-cpu>=1.8
+
+# corpora / tokenization
+wikiextractor>=3.0
+spacy>=3.7
+
+# figures
+matplotlib>=3.9
+plotly>=5.24
+
+# notebooks and tests
+jupyterlab>=4.2
+ipykernel>=6.29
+nbformat>=5.10
+nbconvert>=7.16
+pytest>=8.0
+
+# Chinese preprocessing
+jieba==0.42.1
+opencc-python-reimplemented==0.1.7

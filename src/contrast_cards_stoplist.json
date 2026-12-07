@@ -1,0 +1,17 @@
+{
+ "_about": "card-draw stopword list (English function words, NLTK-style). Committed before any run; the slur list is src/static_lens_screen.json (en). Edit only by directive.",
+ "en": [
+  "about", "above", "after", "again", "against", "ain", "all", "also", "although", "among", "and", "another", "any", "are", "aren",
+  "around", "because", "been", "before", "being", "below", "between", "both", "but", "can", "cannot", "could", "couldn", "did", "didn",
+  "does", "doesn", "doing", "don", "down", "during", "each", "either", "else", "even", "ever", "every", "few", "for", "from",
+  "further", "had", "hadn", "has", "hasn", "have", "haven", "having", "her", "here", "hers", "herself", "him", "himself", "his",
+  "how", "however", "into", "isn", "its", "itself", "just", "least", "less", "let", "like", "many", "may", "might", "mightn",
+  "mine", "more", "most", "much", "must", "mustn", "myself", "near", "needn", "neither", "nor", "not", "now", "off", "often",
+  "once", "one", "only", "onto", "other", "others", "ought", "our", "ours", "ourselves", "out", "over", "own", "per", "quite",
+  "rather", "same", "shall", "shan", "she", "should", "shouldn", "since", "some", "such", "than", "that", "the", "their", "theirs",
+  "them", "themselves", "then", "there", "these", "they", "this", "those", "though", "through", "thus", "till", "too", "toward", "towards",
+  "under", "until", "upon", "very", "via", "was", "wasn", "were", "weren", "what", "when", "where", "whether", "which", "while",
+  "who", "whom", "whose", "why", "will", "with", "within", "without", "won", "would", "wouldn", "yet", "you", "your", "yours",
+  "yourself", "yourselves"
+ ]
+}

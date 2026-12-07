@@ -1,0 +1,27 @@
+{
+ "file": "onnx/model_quantized.onnx",
+ "size": 348068955,
+ "sha256": "09dd1af93b7bdaafe753ec0ddea66fea9cfb4a75ed5684b59ed252fc8eaf545e",
+ "parts": [
+  {
+   "name": "model_quantized.onnx.part0",
+   "size": 87017239,
+   "sha256": "82aa7e86ea3d6732cdf05ee0a6aaf967767085f4517e284af8f5b6d9950a75a5"
+  },
+  {
+   "name": "model_quantized.onnx.part1",
+   "size": 87017239,
+   "sha256": "497bb45a0e23525cb9d82d127ba66c305069ee97f61865fbea4517ec414ba7cf"
+  },
+  {
+   "name": "model_quantized.onnx.part2",
+   "size": 87017239,
+   "sha256": "5e2bfb4df38a98373b4955ce0ce461b1ede1c0edcc6edbc3879de4ac48eadfc7"
+  },
+  {
+   "name": "model_quantized.onnx.part3",
+   "size": 87017238,
+   "sha256": "721b72205639ba1e4c8bcdadd3b0ac20fb70132da5b57f0cf20b6149b8b85ca3"
+  }
+ ]
+}

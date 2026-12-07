@@ -1,0 +1,11 @@
+# Files copied into the static Pages export (src/export_static_site.py). One path or glob per line, relative to this folder.
+index.html
+about.html
+main.css
+mark.svg
+captions.json
+js/*.js
+vendor/three/*
+examples_view/*.json
+favicon.svg
+og-image.svg

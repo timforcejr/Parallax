@@ -1,0 +1,8 @@
+# Build output and the joined scorer (make site; the Pages workflow builds its own)
+_site/
+.scorer_src/
+
+# Interpreter and test caches
+__pycache__/
+*.py[cod]
+.pytest_cache/

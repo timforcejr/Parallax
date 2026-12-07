@@ -1,0 +1,3 @@
+# Plain git, no large-file extension. The scorer model is stored as fixed-size parts;
+# mark them binary so git never diffs, merges or rewrites their line endings.
+scorer/onnx/model_quantized.onnx.part* binary

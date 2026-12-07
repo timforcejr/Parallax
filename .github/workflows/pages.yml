@@ -1,0 +1,53 @@
+name: pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: false
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Join and verify the scorer shards
+        run: python scripts/assemble_scorer.py --out "$RUNNER_TEMP/scorer_src"
+      - name: Export the site with the scorer
+        run: python src/export_static_site.py --out _site --publish-scorer "$RUNNER_TEMP/scorer_src"
+      - name: Scan the working tree and the built site
+        run: python src/check_public_repo.py .
+      - name: Scan the built site on its own
+        run: python src/check_public_repo.py _site
+      - name: Scan every commit reachable from HEAD
+        run: python src/check_public_repo.py . --git-tree
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    # the only job that may write: Pages deployment and its OIDC token
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/configure-pages@v5
+      - id: deployment
+        uses: actions/deploy-pages@v4

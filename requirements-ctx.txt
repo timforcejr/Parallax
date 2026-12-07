@@ -1,0 +1,40 @@
+# Contextual (transformer) pass, a separate Python 3.11 environment:
+#   python -m pip install -r requirements-ctx.txt
+
+# core transformer / contextual stack
+torch==2.14.0
+transformers==5.17.0
+sentence-transformers==6.1.0
+accelerate==1.15.0
+huggingface_hub==1.33.0
+
+# sentence/word alignment
+vecalign @ git+https://github.com/thompsonb/vecalign.git@f37262758955133d0c9ef1fdff45eba25842a62c
+eflomal @ git+https://github.com/robertostling/eflomal.git@1fe2a43e3667fb2461736ddb48783ab0cf98a171
+simalign==0.4
+
+# dimensionality reduction for the 3-D views
+umap-learn==0.5.12
+
+# shared scientific stack (versions match requirements.txt where sensible;
+# numpy/pandas floated up slightly by torch/transformers' own resolution)
+numpy==2.4.6
+scipy==1.17.1
+scikit-learn==1.9.1
+pandas==3.0.6
+gensim==4.4.0
+faiss-cpu==1.15.1
+
+# figures
+matplotlib==3.11.2
+plotly==7.1.0
+
+# notebooks and tests
+jupyterlab==4.6.4
+ipykernel==7.3.0
+nbformat==5.11.1
+nbconvert==7.17.1
+pytest==9.1.1
+
+# After install, register the Jupyter kernel:
+#   <env>/bin/python -m ipykernel install --user --name NLPctx --display-name "Python (NLPctx)"

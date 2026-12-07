@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="An interactive Duke NLP study of what travels with a translated sentence.">
+<title>Parallax: cross-lingual feel</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:title" content="Parallax: cross-lingual feel">
+<meta property="og:description" content="An interactive Duke NLP study of what travels with a translated sentence.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="og-image.svg">
+<meta property="og:image:alt" content="Parallax: cross-lingual feel">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="main.css">
+<script src="js/theme.js"></script>
+</head>
+<body>
+<a class="skip" href="#reader">Skip to sentence reader</a>
+<header class="top">
+  <div class="mast wrap"><a class="brand" href="#top" aria-label="Parallax: cross-lingual feel, top of page"><svg class="pmark" width="40" height="40" viewBox="0 0 64 64" role="img" aria-labelledby="pm1t"><title id="pm1t">Parallax mark</title><g stroke-linecap="round"><path class="pm-lens" fill="#dce5f0" d="M32 14.14 A20 20 0 0 1 32 49.86 A20 20 0 0 1 32 14.14"/><circle class="pm-a-s" stroke="#00539b" cx="23" cy="32" r="20" fill="none" stroke-width="4.5"/><circle class="pm-b-s" stroke="#5f6475" cx="41" cy="32" r="20" fill="none" stroke-width="4.5"/><line class="pm-l" stroke="#1f1f26" x1="25" y1="27" x2="39" y2="37" stroke-width="3"/><circle class="pm-a-f" fill="#00539b" cx="25" cy="27" r="6"/><circle class="pm-b-f" fill="#5f6475" cx="39" cy="37" r="6"/></g></svg><span class="brand-text" style="display:block;min-width:0;overflow-wrap:anywhere"><span class="brand-name" style="display:block">Parallax</span><span class="brand-sub" style="display:block">cross-lingual feel</span></span></a><span class="mast-id">Duke NLP</span>
+    <nav aria-label="On this page"><a href="#ruler">Ruler</a><a href="#reader">Sentence reader</a><a href="#findings">Findings</a><a href="#method">Method</a></nav>
+    <button type="button" id="live-switch" class="live-switch" role="switch" aria-checked="false" aria-controls="live-panel" data-scorer-base="./scorer/" data-state="off"><span class="live-track" aria-hidden="true"><span class="live-knob"></span></span><span class="live-label">Live model</span> <span class="sr">is </span><span id="live-switch-state" class="live-state">off</span></button>
+    <button type="button" id="theme" class="theme" aria-label="Switch colour theme" title="Switch colour theme"><span aria-hidden="true">&#9680;</span></button>
+  </div>
+  <div class="live-panel" id="live-panel" role="region" aria-label="Live model" hidden><div class="wrap live-inner">
+    <div id="live-notice" class="live-notice" hidden><p>Loads a ~370 MB model into this browser tab (about 2 GB of memory while on). Desktop or laptop only. Nothing you type leaves your device.</p>
+      <div class="live-actions"><button type="button" id="live-confirm" class="live-go">Load the model</button><button type="button" id="live-cancel">Cancel</button></div></div>
+    <div id="live-progress" class="live-progress" hidden><progress max="100" value="0" aria-labelledby="live-progress-text"></progress><span id="live-progress-text" aria-live="polite"></span></div>
+    <div id="live-on" class="live-on" hidden><p>Live model on: <a href="#own">score your own pair</a>. Switch it off to unload.</p>
+      <div class="live-actions"><button type="button" id="live-forget">Remove the cached copy</button><span id="live-forget-done" class="muted" hidden>Cached copy removed.</span></div></div>
+    <div class="live-msg-row"><p id="live-msg" role="status" hidden></p><button type="button" id="live-dismiss" class="live-dismiss" aria-label="Close the live model panel">Close</button></div>
+  </div></div>
+</header>
+<main id="top" class="wrap">
+  <section class="cover" aria-labelledby="question">
+    <div class="cover-text"><p class="label hero-label">Translation in embedding space</p>
+      <h1 id="question">Does the <em>feeling</em><br>translate?</h1>
+      <p>Two sentences can say the same thing and land differently. Can a model map that feeling?</p>
+      <a class="cta" href="#reader">Try a sentence</a>
+    </div>
+    <figure class="print"><div class="print-cap"><span>Parallax</span><span>Lens mark</span></div>
+      <svg class="hero-lockup" viewBox="0 0 457 124" width="457" height="124" style="max-width:100%;height:auto" role="img" aria-labelledby="hl-t"><title id="hl-t">Parallax lens mark: two rings, one word and its translation joined by a short sight-line</title><g transform="translate(16 22) scale(1.25)"><g class="mk" stroke-linecap="round"><path d="M32 14.14 A20 20 0 0 1 32 49.86 A20 20 0 0 1 32 14.14" fill="#243144"/><circle cx="23" cy="32" r="20" fill="none" stroke="#6fb4ff" stroke-width="4.5"/><circle cx="41" cy="32" r="20" fill="none" stroke="#a9adba" stroke-width="4.5"/><line x1="25" y1="27" x2="39" y2="37" stroke="#ededf1" stroke-width="3"/><circle cx="25" cy="27" r="6" fill="#6fb4ff"/><circle cx="39" cy="37" r="6" fill="#a9adba"/></g></g><path class="wm" d="M 0 100 V 0 H 38 A 25 25 0 0 1 38 50 H 0 M 112 38 A 26 31 0 1 0 112 100 A 26 31 0 1 0 112 38 M 138 38 V 100 M 160 100 V 38 M 160 62 A 24 24 0 0 1 184 38 H 190 M 237 38 A 26 31 0 1 0 237 100 A 26 31 0 1 0 237 38 M 263 38 V 100 M 285 0 V 100 M 307 0 V 100 M 356 38 A 26 31 0 1 0 356 100 A 26 31 0 1 0 356 38 M 382 38 V 100 M 404 38 L 450 100 M 450 38 L 404 100" fill="none" stroke="#ededf1" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" transform="translate(114.38 26) scale(0.34)"/><text x="283.76" y="60" font-family="Inter,'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="15" font-weight="400" fill="#a9ccff" text-anchor="start" letter-spacing=".02em">cross-lingual feel</text><text x="113" y="96" font-family="Inter,'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="19" font-weight="400" fill="#a9adba" text-anchor="start" letter-spacing="0">Does the feeling translate?</text></svg>
+      <figcaption><span class="key blue">Source</span><span class="key graphite">Translation</span></figcaption>
+    </figure>
+  </section>
+
+  <section class="chapter" id="ruler" aria-labelledby="ruler-title">
+    <div class="section-head"><div><h2 id="ruler-title">One ruler, every pair</h2></div>
+      <div class="seg" role="group" aria-label="Language pair" id="pair-switch">
+        <button type="button" data-pair="zh" aria-pressed="true">English / Chinese</button>
+        <button type="button" data-pair="hi" aria-pressed="false">English / Hindi</button>
+      </div>
+    </div>
+    <div class="lede-sm info-line"><p>Each dot is one sentence pair.</p><div class="info"><button type="button" class="info-btn" aria-label="How to read the ruler" aria-describedby="i-ruler">i</button><div class="info-tip" role="tooltip" id="i-ruler"><p>Dots sit at their LaBSE cosine. Hover or tap one to read it; click to open it in the reader.</p><ul class="pts" id="ruler-read"></ul></div></div></div>
+    <p class="status" id="pair-status" role="status"></p>
+    <figure class="ruler-fig">
+      <svg id="ruler-svg" role="group" aria-label="Sentence-pair closeness, 0 to 1. Each dot is one pair; arrow keys move between dots, Enter opens the pair in the reader."></svg>
+      <div id="rtip" class="tip rtip" role="tooltip" hidden></div>
+      <figcaption class="legend" aria-hidden="true">
+        <span class="lkey k-rand">random pairs</span>
+        <span class="lkey k-cur">open in the reader</span>
+      </figcaption>
+    </figure>
+  </section>
+
+  <section class="chapter" id="reader" aria-labelledby="reader-title">
+    <div class="section-head"><div><h2 id="reader-title">The sentence reader</h2></div>
+      <div class="controls"><label>Language<select id="language"><option value="zh">English / Chinese</option><option value="hi">English / Hindi</option></select></label>
+      <label>Collection<select id="collection"></select></label></div>
+    </div>
+    <div class="reader-shell">
+      <div class="index-line"><span class="label">Pair index</span><div id="pair-dots" aria-label="Choose a sentence pair"></div><span id="position" class="count"></span></div>
+      <article class="pair-card" id="pair-card" tabindex="0" aria-label="Selected sentence pair">
+        <div class="pair-top"><span class="chip" id="kind"></span><span id="standing" class="chip plain"></span><span class="metric">LaBSE cosine <b id="cosine"></b></span></div>
+        <div class="translations"><div><span class="label">English</span><p class="utterance" id="english" lang="en"></p></div>
+          <div><span class="label" id="target-name"></span><p class="utterance" id="translation"></p><p class="roman" id="roman"></p></div></div>
+        <div class="reading"><span class="label">Reading note</span><p id="note"></p></div>
+      </article>
+      <div class="reader-foot"><div class="origin"><span id="pair-origin"></span></div><div class="stepper"><button type="button" id="prev" aria-label="Previous sentence pair">&lsaquo;</button><button type="button" id="next" aria-label="Next sentence pair">&rsaquo;</button></div></div>
+    </div>
+
+    <div class="scene-block" id="scene" aria-labelledby="scene-title">
+      <div class="scene-head"><div><h3 id="scene-title">This pair inside the word space</h3></div>
+        <div class="seg small" role="group" aria-label="Layout" id="layout-switch">
+          <button type="button" data-layout="pca3" aria-pressed="true">PCA</button>
+          <button type="button" data-layout="autoencoder" aria-pressed="false">Autoencoder</button>
+          <button type="button" data-layout="tsne" aria-pressed="false">t-SNE</button>
+          <button type="button" data-layout="umap" aria-pressed="false">UMAP</button>
+        </div>
+        <div class="info"><button type="button" class="info-btn" aria-label="About this view" aria-describedby="i-scene">i</button><div class="info-tip" role="tooltip" id="i-scene"><ul class="pts" id="layout-note"></ul><p>Touch: drag to orbit, pinch to zoom. Mouse: drag, right- or Shift-drag to pan, scroll, double-click to reset.</p><p>Arrow keys step between points.</p></div></div>
+      </div>
+      <p class="status sr" id="space-status" aria-live="polite"></p>
+      <p class="caption" id="scene-lang-note"></p>
+      <div class="space-grid">
+        <div class="stage" id="stage" tabindex="-1">
+          <canvas tabindex="0" aria-label="3-D word map of the pair in the reader. Drag to orbit, right- or Shift-drag to pan, click the view then scroll or pinch to zoom, double-click to reset. Arrow keys move between points, Escape clears."></canvas>
+          <div class="lmap-labels" aria-hidden="true"></div>
+          <div class="lmap-tip tip" hidden></div>
+          <div class="overlay tl" id="stage-controls">
+            <button type="button" class="chip-btn" id="btn-rotate" aria-pressed="true">Spin</button>
+            <button type="button" class="chip-btn" id="btn-labels" aria-pressed="false">All labels</button>
+            <button type="button" class="chip-btn" id="btn-reset">Reset view</button>
+          </div>
+          <p class="wheel-hint" id="wheel-hint" hidden>Click the view, then scroll to zoom</p>
+          <p class="nogl" id="nogl" hidden>No WebGL here; the word list below is the whole view.</p>
+          <p class="nogl" id="no-points" hidden></p>
+        </div>
+      </div>
+      <details class="wordlist"><summary>Word list</summary><div class="words" id="words" aria-label="Words in this view"></div></details>
+    </div>
+
+    <section class="own" id="own" aria-labelledby="own-title" data-own-slot>
+      <div class="info-line"><h3 id="own-title">Score your own pair <span class="muted" id="own-state">(turn on Live model)</span></h3><div class="info"><button type="button" class="info-btn" aria-label="About the live score" aria-describedby="i-own">i</button><div class="info-tip" role="tooltip" id="i-own"><p>Scored in this tab with the same LaBSE cosine.</p><p id="own-fidelity">Live model: pruned int8 LaBSE; cosines differ from offline by up to about 0.004.</p></div></div></div>
+      <div class="seg small" role="group" aria-label="Translation language" id="own-lang"><button type="button" data-lang="zh" aria-pressed="true">Chinese</button><button type="button" data-lang="hi" aria-pressed="false">Hindi</button></div>
+      <div class="own-row"><label>English <textarea id="own-en" rows="2" maxlength="600" lang="en" autocomplete="off" spellcheck="false" disabled aria-disabled="true"></textarea></label><label><span id="own-tr-name">Chinese</span> <textarea id="own-tr" rows="2" maxlength="600" lang="zh" autocomplete="off" spellcheck="false" disabled aria-disabled="true"></textarea></label><button type="button" id="own-score" disabled aria-disabled="true">Score</button></div>
+      <p class="own-gt" id="own-gt"><a id="own-gt-link" href="https://translate.google.com/?sl=en&amp;tl=zh-CN" target="_blank" rel="noopener noreferrer">Translate in Google Translate</a> <span class="muted">Opens Google Translate; paste your sentence there.</span></p>
+      <div id="own-out" class="own-out" aria-live="polite" hidden></div>
+    </section>
+  </section>
+
+  <section class="chapter" id="findings" aria-labelledby="find-title">
+    <h2 id="find-title">What the ruler shows</h2>
+    <ul class="findings" id="find-cards"></ul>
+  </section>
+
+  <section id="method" class="chapter" aria-labelledby="method-title">
+    <h2 id="method-title">From brain signals to sentences</h2>
+    <div class="method-grid diagrams">
+      <aside class="inspiration"><span class="label">The inspiration</span><h3>Two kinds of signal.<br>One space.</h3>
+        <svg class="dg dg-l" viewBox="0 0 340 290" role="img" aria-labelledby="dgL-title" aria-describedby="dgL-desc">
+          <title id="dgL-title">How brain signals are decoded into words</title>
+          <desc id="dgL-desc">Training: a word the person heard or read goes through the fixed T5-large model to give vector a; the brain recording of that moment goes through a decoder model to give vector b; training pulls b toward a. Test: a new recording gives b, every word in a list gets its a, and the word whose a is closest to b is the decoded word.</desc>
+          <defs><marker id="dgL-arr" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path class="dg-head" d="M0,0 L8,4 L0,8 z"/></marker></defs>
+          <text class="dg-lane" x="4" y="16">TRAINING</text>
+          <g class="dg-a"><title>The word the person heard or read.</title><rect class="dg-box" x="4" y="26" width="84" height="36" rx="6"/><text class="dg-t" x="46" y="44">Text</text></g>
+          <g class="dg-a"><title>A pretrained text model, held fixed, that gives each word its vector a.</title><rect class="dg-box" x="104" y="26" width="84" height="36" rx="6"/><text class="dg-t" x="146" y="44"><tspan x="146" dy="-.6em">Fixed</tspan><tspan x="146" dy="1.2em">T5-large</tspan></text></g>
+          <g class="dg-a"><title>Vector a: the fixed T5-large word vector.</title><circle class="dg-dot" cx="212" cy="44" r="12"/><text class="dg-t" x="212" y="44">a</text></g>
+          <g class="dg-b"><title>A short EEG or MEG window recorded as the word was heard or read.</title><rect class="dg-box" x="4" y="78" width="84" height="36" rx="6"/><text class="dg-t" x="46" y="96"><tspan x="46" dy="-.6em">Brain</tspan><tspan x="46" dy="1.2em">recording</tspan></text></g>
+          <g class="dg-b"><title>A network trained to turn that window into vector b.</title><rect class="dg-box" x="104" y="78" width="84" height="36" rx="6"/><text class="dg-t" x="146" y="96"><tspan x="146" dy="-.6em">Decoder</tspan><tspan x="146" dy="1.2em">model</tspan></text></g>
+          <g class="dg-b"><title>Vector b: the decoder's output.</title><circle class="dg-dot" cx="212" cy="96" r="12"/><text class="dg-t" x="212" y="96">b</text></g>
+          <path class="dg-line" d="M88,44 H102" marker-end="url(#dgL-arr)"/>
+          <path class="dg-line" d="M188,44 H198" marker-end="url(#dgL-arr)"/>
+          <path class="dg-line" d="M88,96 H102" marker-end="url(#dgL-arr)"/>
+          <path class="dg-line" d="M188,96 H198" marker-end="url(#dgL-arr)"/>
+          <path class="dg-line" d="M212,84 V58" marker-end="url(#dgL-arr)"/>
+          <g class="dg-n"><title>A cosine-based loss pulls b toward its own word's a and away from other words.</title><text class="dg-t" x="290" y="70">Pull b closer</text></g>
+          <line class="dg-sep" x1="4" y1="132" x2="336" y2="132"/>
+          <text class="dg-lane" x="4" y="150">TEST</text>
+          <g class="dg-b"><title>A brain window the decoder has not been trained on.</title><rect class="dg-box" x="4" y="160" width="84" height="36" rx="6"/><text class="dg-t" x="46" y="178"><tspan x="46" dy="-.6em">New</tspan><tspan x="46" dy="1.2em">recording</tspan></text></g>
+          <g class="dg-b"><title>The trained decoder turns it into b.</title><rect class="dg-box" x="104" y="160" width="84" height="36" rx="6"/><text class="dg-t" x="146" y="178"><tspan x="146" dy="-.6em">Decoder</tspan><tspan x="146" dy="1.2em">model</tspan></text></g>
+          <g class="dg-b"><title>Vector b for the new recording.</title><circle class="dg-dot" cx="212" cy="178" r="12"/><text class="dg-t" x="212" y="178">b</text></g>
+          <g class="dg-a"><title>Every candidate word in the test vocabulary.</title><rect class="dg-box" x="4" y="212" width="84" height="36" rx="6"/><text class="dg-t" x="46" y="230">Word list</text></g>
+          <g class="dg-a"><title>The same fixed model gives every listed word its a.</title><rect class="dg-box" x="104" y="212" width="84" height="36" rx="6"/><text class="dg-t" x="146" y="230"><tspan x="146" dy="-.6em">Fixed</tspan><tspan x="146" dy="1.2em">T5-large</tspan></text></g>
+          <g class="dg-a"><title>One vector a per listed word.</title><circle class="dg-dot" cx="216" cy="226" r="12"/><circle class="dg-dot" cx="212" cy="230" r="12"/><text class="dg-t" x="212" y="230">a</text></g>
+          <path class="dg-line" d="M88,178 H102" marker-end="url(#dgL-arr)"/>
+          <path class="dg-line" d="M188,178 H198" marker-end="url(#dgL-arr)"/>
+          <path class="dg-line" d="M88,230 H102" marker-end="url(#dgL-arr)"/>
+          <path class="dg-line" d="M188,230 H198" marker-end="url(#dgL-arr)"/>
+          <path class="dg-line" d="M224,182 L242,197" marker-end="url(#dgL-arr)"/>
+          <path class="dg-line" d="M228,221 L242,211" marker-end="url(#dgL-arr)"/>
+          <path class="dg-line" d="M290,222 V242" marker-end="url(#dgL-arr)"/>
+          <g class="dg-n"><title>Cosine finds the a nearest to b.</title><rect class="dg-box" x="244" y="186" width="92" height="36" rx="6"/><text class="dg-t" x="290" y="204">Closest a</text></g>
+          <g class="dg-n"><title>The word behind that a is the guess.</title><rect class="dg-box" x="244" y="244" width="92" height="36" rx="6"/><text class="dg-t" x="290" y="262">Decoded word</text></g>
+        </svg>
+        <p class="dg-legend">Training pulls b toward a. At test, the word whose a sits closest to b is the guess.</p>
+        <cite>d&rsquo;Ascoli et al. (2025)<br>Nature Communications 16, 10521</cite>
+      </aside>
+      <div class="system">
+        <span class="label">What we built</span>
+        <svg class="dg dg-r" viewBox="0 0 360 300" role="img" aria-labelledby="dgR-title" aria-describedby="dgR-desc">
+          <title id="dgR-title">What our experiment does</title>
+          <desc id="dgR-desc">Text in each language trains its own word space. A rotation learned from a bilingual dictionary carries Chinese and Hindi words into English coordinates, giving one shared word space. Each sentence pair goes two ways: LaBSE scores it by cosine (the ruler), and its words are drawn from the shared space in 3-D (the 3-D view).</desc>
+          <defs><marker id="dgR-arr" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path class="dg-head" d="M0,0 L8,4 L0,8 z"/></marker></defs>
+          <g class="dg-b"><title>English, Chinese and Hindi Wikipedia text, plus IndicCorp for Hindi.</title><rect class="dg-box" x="10" y="10" width="150" height="44" rx="8"/><text class="dg-t" x="85" y="32">Text per language</text></g>
+          <g class="dg-b"><title>A fastText skip-gram model, Word2Vec-style, gives every word one 300-number vector, one model per language.</title><rect class="dg-box" x="10" y="90" width="150" height="44" rx="8"/><text class="dg-t" x="85" y="112">Learn each language</text></g>
+          <g class="dg-b"><title>A rotation fit on MUSE dictionary pairs (Procrustes) carries Chinese and Hindi words onto English.</title><rect class="dg-box" x="10" y="170" width="150" height="44" rx="8"/><text class="dg-t" x="85" y="192">Match words</text></g>
+          <g class="dg-b"><title>One 300-number word space in English coordinates; small encoders also map words in context into it.</title><rect class="dg-box" x="10" y="250" width="150" height="44" rx="8"/><text class="dg-t" x="85" y="272">Shared word space</text></g>
+          <g class="dg-b"><title>An English sentence and its Chinese or Hindi translation, as in the sentence reader.</title><rect class="dg-box" x="200" y="10" width="140" height="44" rx="8"/><text class="dg-t" x="270" y="32">Sentence pairs</text></g>
+          <g class="dg-key" id="dgR-ruler"><title>LaBSE, a pretrained multilingual sentence model, scores each pair by cosine from 0 to 1.</title><rect class="dg-box" x="200" y="130" width="140" height="44" rx="8"/><text class="dg-t" x="270" y="152">The ruler</text></g>
+          <g class="dg-key" id="dgR-3d"><title>Each pair's words and their neighbours drawn in 3-D by PCA, autoencoder, t-SNE or UMAP.</title><rect class="dg-box" x="200" y="250" width="140" height="44" rx="8"/><text class="dg-t" x="270" y="272">The 3-D view</text></g>
+          <path class="dg-line" d="M85,54 V88" marker-end="url(#dgR-arr)"/>
+          <path class="dg-line" d="M85,134 V168" marker-end="url(#dgR-arr)"/>
+          <path class="dg-line" d="M85,214 V248" marker-end="url(#dgR-arr)"/>
+          <path class="dg-line" d="M160,272 H198" marker-end="url(#dgR-arr)"/>
+          <path class="dg-line" d="M270,54 V128" marker-end="url(#dgR-arr)"/>
+          <path class="dg-line" d="M340,32 H352 V272 H342" marker-end="url(#dgR-arr)"/>
+        </svg>
+        <p class="dg-legend">Open a pair in the <a href="#reader">sentence reader</a>.</p>
+        <details><summary>Compare the language pairs</summary><table><caption>Mean cosine distance in the aligned word space</caption><thead><tr><th scope="col">English with</th><th scope="col">Matched</th><th scope="col">Within-language reference</th></tr></thead><tbody id="lang-rows"></tbody></table></details>
+        <details><summary>Compare the small encoders</summary><p>How often each small encoder finds the right word first, on word pairs it never saw (worse of two runs; bar: 0.10).</p><ul class="enc" id="enc"></ul></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="chapter" id="report" aria-labelledby="report-title">
+    <h2 id="report-title">Read the report</h2>
+    <p>&ldquo;Cross-Lingual Embedding Drift in Translation&rdquo;: full method, data and limits.</p>
+    <p data-report-slot>Ask the team for the PDF.</p>
+  </section>
+</main>
+<footer class="foot" data-static-footer><div class="wrap"><div class="foot-head"><span class="brand"><svg class="pmark" width="40" height="40" viewBox="0 0 64 64" role="img" aria-labelledby="pm2t"><title id="pm2t">Parallax mark</title><g stroke-linecap="round"><path class="pm-lens" fill="#dce5f0" d="M32 14.14 A20 20 0 0 1 32 49.86 A20 20 0 0 1 32 14.14"/><circle class="pm-a-s" stroke="#00539b" cx="23" cy="32" r="20" fill="none" stroke-width="4.5"/><circle class="pm-b-s" stroke="#5f6475" cx="41" cy="32" r="20" fill="none" stroke-width="4.5"/><line class="pm-l" stroke="#1f1f26" x1="25" y1="27" x2="39" y2="37" stroke-width="3"/><circle class="pm-a-f" fill="#00539b" cx="25" cy="27" r="6"/><circle class="pm-b-f" fill="#5f6475" cx="39" cy="37" r="6"/></g></svg><span class="brand-text" style="display:block;min-width:0;overflow-wrap:anywhere"><span class="brand-name" style="display:block">Parallax</span><span class="brand-sub" style="display:block">cross-lingual feel</span></span></span><span class="tagline">Tim Force &middot; Ananya Singh &middot; Yi (Cherry) Lian</span></div>
+<p class="foot-links"><a href="about.html">About</a></p></div></footer>
+<div id="tip" role="tooltip" hidden></div><span id="announce" class="sr" aria-live="polite"></span>
+<script type="module" src="js/main.js"></script>
+<script type="module" src="js/live.js"></script>
+</body></html>

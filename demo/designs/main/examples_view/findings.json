@@ -1,0 +1,228 @@
+{
+ "source": "src/fable2_findings.py from examples_view/{baseline,examples_en,feel}_{zh,hi}.json",
+ "pairs": {
+  "zh": {
+   "random_mean": 0.1532119355317727,
+   "random_p95": 0.3021541219907508,
+   "good_mean": 0.875371,
+   "bad_mean": 0.738299,
+   "n_bad_above_median_good": 0,
+   "n_bad": 8,
+   "n_good": 10,
+   "removal": "Chinese: two off rows (zh-b07, zh-b09) were removed by the team's editorial decision on 2026-12-04. With them, 2 of 10 off pairs sat above the faithful median (off mean 0.772); without, 0 of 8 (0.738).",
+   "good_min": 0.8101051640127248,
+   "good_max": 0.9344940454454673,
+   "feel": {
+    "inside": [
+     {
+      "type": "intensity",
+      "cosine": 0.842847
+     },
+     {
+      "type": "connotation",
+      "cosine": 0.847052
+     }
+    ],
+    "below": [
+     {
+      "type": "idiom",
+      "cosine": 0.621639
+     },
+     {
+      "type": "cultural flavour",
+      "cosine": 0.747485
+     },
+     {
+      "type": "register",
+      "cosine": 0.808608
+     }
+    ],
+    "above": []
+   },
+   "lowest": {
+    "type": "idiom",
+    "cosine": 0.621639
+   },
+   "n_feel": 5
+  },
+  "hi": {
+   "random_mean": 0.21419095552190512,
+   "random_p95": 0.3637980401201137,
+   "good_mean": 0.833398,
+   "bad_mean": 0.769368,
+   "n_bad_above_median_good": 3,
+   "n_bad": 9,
+   "n_good": 10,
+   "removal": null,
+   "good_min": 0.6058974421210923,
+   "good_max": 0.916325099321985,
+   "feel": {
+    "inside": [
+     {
+      "type": "register",
+      "cosine": 0.734339
+     },
+     {
+      "type": "cultural flavour",
+      "cosine": 0.844151
+     },
+     {
+      "type": "intensity",
+      "cosine": 0.852612
+     },
+     {
+      "type": "connotation",
+      "cosine": 0.875916
+     }
+    ],
+    "below": [
+     {
+      "type": "idiom",
+      "cosine": 0.602125
+     }
+    ],
+    "above": []
+   },
+   "lowest": {
+    "type": "idiom",
+    "cosine": 0.602125
+   },
+   "n_feel": 5
+  }
+ },
+ "cards": [
+  {
+   "cls": "f-good",
+   "verdict": null,
+   "title": "Real translations stand out from random pairs",
+   "text": "Every pair we ranked scores above almost all random pairings: 18 of 18 in Chinese and 19 of 19 in Hindi.",
+   "points": [],
+   "nums": null,
+   "strip": [
+    {
+     "label": "Chinese",
+     "dots": [
+      "in",
+      "in",
+      "in",
+      "in",
+      "in",
+      "in",
+      "in",
+      "in",
+      "in",
+      "in",
+      "in",
+      "in",
+      "in",
+      "in",
+      "in",
+      "in",
+      "in",
+      "in"
+     ],
+     "count": "18 of 18 above the random band"
+    },
+    {
+     "label": "Hindi",
+     "dots": [
+      "in",
+      "in",
+      "in",
+      "in",
+      "in",
+      "in",
+      "in",
+      "in",
+      "in",
+      "in",
+      "in",
+      "in",
+      "in",
+      "in",
+      "in",
+      "in",
+      "in",
+      "in",
+      "in"
+     ],
+     "count": "19 of 19 above the random band"
+    }
+   ],
+   "key": "filled dot = scores above the grey band where almost all random pairs fall"
+  },
+  {
+   "cls": "f-bad",
+   "verdict": null,
+   "title": "Subtle mistakes: only weakly told apart",
+   "text": "Subtly wrong translations score lower on average, but the ruler only weakly separates them. In Hindi, 3 of 9 still beat the middle faithful score.",
+   "points": [],
+   "nums": null,
+   "strip": [
+    {
+     "label": "Chinese",
+     "dots": [
+      "out",
+      "out",
+      "out",
+      "out",
+      "out",
+      "out",
+      "out",
+      "out"
+     ],
+     "count": "0 of 8 above the middle faithful score \u00b7 off 0.738 vs faithful 0.875"
+    },
+    {
+     "label": "Hindi",
+     "dots": [
+      "in",
+      "in",
+      "in",
+      "out",
+      "out",
+      "out",
+      "out",
+      "out",
+      "out"
+     ],
+     "count": "3 of 9 above the middle faithful score \u00b7 off 0.769 vs faithful 0.833"
+    }
+   ],
+   "key": "filled dot = a subtly wrong pair scoring above the middle faithful score"
+  },
+  {
+   "cls": "f-feel",
+   "verdict": null,
+   "title": "Changes in feel: some show, some hide",
+   "text": "Some feel changes score like faithful translations and some fall below them; the idiom example scores lowest in both languages.",
+   "points": [],
+   "nums": null,
+   "strip": [
+    {
+     "label": "Chinese",
+     "dots": [
+      "out",
+      "out",
+      "out",
+      "in",
+      "in"
+     ],
+     "count": "2 of 5 within the faithful range"
+    },
+    {
+     "label": "Hindi",
+     "dots": [
+      "out",
+      "in",
+      "in",
+      "in",
+      "in"
+     ],
+     "count": "4 of 5 within the faithful range"
+    }
+   ],
+   "key": "filled dot = within the range the faithful pairs span; hollow = below it"
+  }
+ ]
+}

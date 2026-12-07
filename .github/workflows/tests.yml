@@ -1,0 +1,35 @@
+name: tests
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: false
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
+      - name: Install dependencies
+        run: python -m pip install -r requirements.txt
+      - name: Pipeline and site tests
+        run: python -m pytest -q src/tests
+      - name: Analysis tests
+        run: python -m pytest -q tests
+      - name: Scorer shards
+        run: python scripts/assemble_scorer.py --check
+      - name: Public-safety scan of the working tree
+        run: python src/check_public_repo.py .
+      # pushes only: a pull request checks out a merge commit made by GitHub, not by the project identity
+      - name: Public-safety scan of every commit reachable from HEAD
+        if: github.event_name == 'push'
+        run: python src/check_public_repo.py . --git-tree

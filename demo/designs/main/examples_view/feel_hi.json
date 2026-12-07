@@ -1,0 +1,190 @@
+{
+ "bad_cosine": {
+  "max": 0.8958490171700904,
+  "median": 0.7811396405406523,
+  "min": 0.5739210453919095,
+  "n": 10
+ },
+ "bad_marker_dist_cos": {
+  "max": 0.40490843124120124,
+  "median": 0.26947058169839017,
+  "min": 0.22095464985272062,
+  "n": 10
+ },
+ "baseline_p95": 0.3637980401201137,
+ "distance_definition": "1 - cosine of unit mean content-word vectors (EN vs translation) in aligned 300-d space",
+ "feel_cosine": {
+  "max": 0.875916,
+  "median": 0.844151,
+  "min": 0.602125,
+  "n": 5
+ },
+ "good_cosine": {
+  "max": 0.916325099321985,
+  "median": 0.8538730026324062,
+  "min": 0.6058974421210923,
+  "n": 10
+ },
+ "good_marker_dist_cos": {
+  "max": 0.492629654954859,
+  "median": 0.21765440293917665,
+  "min": 0.1804402693402608,
+  "n": 10
+ },
+ "good_median_cosine": 0.8538730026324062,
+ "label": "native-speaker reviewed",
+ "n_feel_above_baseline_p95": 5,
+ "n_feel_below_good_median": 4,
+ "n_feel_below_good_min": 1,
+ "n_feel_in_good_range": 4,
+ "pair": "hi",
+ "prediction": "LaBSE cosine does NOT separate feels-different rows from Good: in/near Good range, above baseline p95",
+ "preregistration": "examples manifest (fixed before scoring; not included)",
+ "rows": [
+  {
+   "above_baseline_p95": true,
+   "cosine": 0.734339,
+   "cosine_position": {
+    "above_good_max": false,
+    "below_good_min": false,
+    "in_good_range": true,
+    "n_bad_above": 7,
+    "n_good_above": 9,
+    "side_of_good_median": "below"
+   },
+   "difference_type": "register",
+   "dist_position": {
+    "above_good_max": false,
+    "below_good_min": false,
+    "in_good_range": true,
+    "n_bad_above": 3,
+    "n_good_above": 1,
+    "side_of_good_median": "above"
+   },
+   "id": "hi-f01",
+   "marker_dist_cos": 0.327948,
+   "marker_dist_euclid": 0.809875,
+   "n_content_words": [
+    5,
+    6
+   ],
+   "unsure": false
+  },
+  {
+   "above_baseline_p95": true,
+   "cosine": 0.875916,
+   "cosine_position": {
+    "above_good_max": false,
+    "below_good_min": false,
+    "in_good_range": true,
+    "n_bad_above": 2,
+    "n_good_above": 4,
+    "side_of_good_median": "above"
+   },
+   "difference_type": "connotation",
+   "dist_position": {
+    "above_good_max": false,
+    "below_good_min": false,
+    "in_good_range": true,
+    "n_bad_above": 10,
+    "n_good_above": 7,
+    "side_of_good_median": "below"
+   },
+   "id": "hi-f02",
+   "marker_dist_cos": 0.202145,
+   "marker_dist_euclid": 0.635838,
+   "n_content_words": [
+    4,
+    4
+   ],
+   "unsure": true
+  },
+  {
+   "above_baseline_p95": true,
+   "cosine": 0.602125,
+   "cosine_position": {
+    "above_good_max": false,
+    "below_good_min": true,
+    "in_good_range": false,
+    "n_bad_above": 9,
+    "n_good_above": 10,
+    "side_of_good_median": "below"
+   },
+   "difference_type": "idiom",
+   "dist_position": {
+    "above_good_max": true,
+    "below_good_min": false,
+    "in_good_range": false,
+    "n_bad_above": 0,
+    "n_good_above": 0,
+    "side_of_good_median": "above"
+   },
+   "id": "hi-f03",
+   "marker_dist_cos": 0.607028,
+   "marker_dist_euclid": 1.101842,
+   "n_content_words": [
+    3,
+    2
+   ],
+   "unsure": false
+  },
+  {
+   "above_baseline_p95": true,
+   "cosine": 0.844151,
+   "cosine_position": {
+    "above_good_max": false,
+    "below_good_min": false,
+    "in_good_range": true,
+    "n_bad_above": 4,
+    "n_good_above": 6,
+    "side_of_good_median": "below"
+   },
+   "difference_type": "cultural flavour",
+   "dist_position": {
+    "above_good_max": false,
+    "below_good_min": false,
+    "in_good_range": true,
+    "n_bad_above": 2,
+    "n_good_above": 1,
+    "side_of_good_median": "above"
+   },
+   "id": "hi-f04",
+   "marker_dist_cos": 0.357103,
+   "marker_dist_euclid": 0.845107,
+   "n_content_words": [
+    5,
+    4
+   ],
+   "unsure": true
+  },
+  {
+   "above_baseline_p95": true,
+   "cosine": 0.852612,
+   "cosine_position": {
+    "above_good_max": false,
+    "below_good_min": false,
+    "in_good_range": true,
+    "n_bad_above": 4,
+    "n_good_above": 5,
+    "side_of_good_median": "below"
+   },
+   "difference_type": "intensity",
+   "dist_position": {
+    "above_good_max": false,
+    "below_good_min": false,
+    "in_good_range": true,
+    "n_bad_above": 7,
+    "n_good_above": 4,
+    "side_of_good_median": "above"
+   },
+   "id": "hi-f05",
+   "marker_dist_cos": 0.231147,
+   "marker_dist_euclid": 0.679923,
+   "n_content_words": [
+    5,
+    8
+   ],
+   "unsure": false
+  }
+ ]
+}

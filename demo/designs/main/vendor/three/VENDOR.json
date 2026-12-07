@@ -1,0 +1,33 @@
+{
+ "package": "three",
+ "version": "0.187.0",
+ "license": "MIT (see LICENSE)",
+ "published_utc": "2026-10-30T08:09:24.504Z",
+ "fetched_utc": "2026-11-13",
+ "min_age_days_at_fetch": 14,
+ "source": "https://registry.npmjs.org/three/-/three-0.187.0.tgz",
+ "npm_integrity": "sha512-Qiu7R+Cmh8CstZsY1uJOSWnVlfo7ZtNLV7mF8Jltk3LB3AtDu9cRZlcnRKkAk8Y4z6KKw35z7Y7Urd7jWY8etA==",
+ "note": "fetched once at build time; no runtime CDN call. Files are unmodified npm package files except OrbitControls.js: the single import specifier 'three' is rewritten to './three.module.js' (the page CSP forbids an inline import map).",
+ "files": {
+  "three.module.js": {
+   "from": "package/build/three.module.js",
+   "sha256": "104f56145899722094556490d787aae0617cc2fc3382f31df02d724ea1aee341",
+   "upstream_sha256": "104f56145899722094556490d787aae0617cc2fc3382f31df02d724ea1aee341"
+  },
+  "three.core.js": {
+   "from": "package/build/three.core.js",
+   "sha256": "613e370f76638fdef83926642bf256dc9615684922de1ce1f63a8583e5d78578",
+   "upstream_sha256": "613e370f76638fdef83926642bf256dc9615684922de1ce1f63a8583e5d78578"
+  },
+  "OrbitControls.js": {
+   "from": "package/examples/jsm/controls/OrbitControls.js",
+   "sha256": "a747d56dd959510407777f1800792b2b52c0a435980fd6e40caf303d8a674b9e",
+   "upstream_sha256": "e7fca2fe9e7670a828af9b28084669a5909445b7f36f1f26cee9bf8f2961c32c"
+  },
+  "LICENSE": {
+   "from": "package/LICENSE",
+   "sha256": "8b378ebe60e2fe500158cb0ac71cb5e8b7d92953c2abcc63a0eb90499653b5bc",
+   "upstream_sha256": "8b378ebe60e2fe500158cb0ac71cb5e8b7d92953c2abcc63a0eb90499653b5bc"
+  }
+ }
+}
