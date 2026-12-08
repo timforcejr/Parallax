@@ -142,7 +142,6 @@ h3.sub{margin:2rem 0 .5rem;font:600 .78rem var(--mono);text-transform:uppercase;
 #ruler-svg .rand{fill:var(--rand);opacity:.6}
 #ruler-svg .rdot{pointer-events:none;stroke:var(--paper);stroke-width:1.5}
 #ruler-svg .rdot.good{fill:var(--good-dot)}#ruler-svg .rdot.feel{fill:var(--feel-dot)}#ruler-svg .rdot.bad{fill:var(--bad-dot)}
-#ruler-svg .rdot.contrib{fill:var(--paper);stroke-width:2}#ruler-svg .rdot.contrib.good{stroke:var(--good-dot)}#ruler-svg .rdot.contrib.feel{stroke:var(--feel-dot)}#ruler-svg .rdot.contrib.bad{stroke:var(--bad-dot)}
 #ruler-svg .rdot.on{stroke:var(--ink);stroke-width:3}
 #ruler-svg .hit{fill:transparent;cursor:pointer;outline:none}
 #ruler-svg .hit:focus-visible{stroke:var(--focus);stroke-width:2}

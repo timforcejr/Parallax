@@ -23,7 +23,7 @@ const COLLECTIONS = ['feel', 'good', 'bad'];                  // reader order
 const LANES = ['good', 'feel', 'bad'];                         // ruler order
 // the four contributed Hindi rows are ordinary entries of the collection their contributor meant them for (all
 // four were supplied as bad translations: main.tex Table hiexamples: 'poor translations'), drawn
-// as hollow 'contributed' dots in that lane; they stay unranked and out of every statistic (no rank, no doc.ranking/baseline input).
+// as ordinary lane dots; they stay unranked and out of every statistic (no rank, no doc.ranking/baseline input).
 // Team names appear only in the footer tagline.
 const CONTRIB_GROUP = {'hi-contrib-a': 'bad', 'hi-contrib-b': 'bad', 'hi-contrib-c': 'bad', 'hi-contrib-d': 'bad'};
 // display sections carry no caveats; the About text is its own page (about.html), linked from the footer.
@@ -147,8 +147,7 @@ for (const box of infos) box.addEventListener('pointerleave', () => box.classLis
 function bullets(node, lines) { node.replaceChildren(...lines.filter(Boolean).map(t => (typeof t === 'string' ? el('li', t) : t))); }
 
 // ---------- shared wording ----------
-const standing = it => (it.contrib ? 'contributed, not ranked'
-  : it.rank ? 'rank ' + it.rank + ' of ' + it.of + ' (highest cosine first)' : 'not ranked');
+const standing = it => (it.rank ? 'rank ' + it.rank + ' of ' + it.of + ' (highest cosine first)' : 'not ranked');
 const groupLabel = it => (it.group === 'feel' ? 'Feel shift' + (it.type ? ': ' + it.type : '') : GROUP[it.group].name);
 function pairLines(it) {
   return [['strong', it.en, 'en'], ['span', it.tr, state.lang],
@@ -205,7 +204,7 @@ function paintPair(index) {
   dots.forEach((d, i) => { d.classList.toggle('current', i === index); d.setAttribute('aria-pressed', String(i === index)); });
   set('position', (index + 1) + ' / ' + state.rows.length);
   set('kind', it.group === 'feel' && it.type ? it.type[0].toUpperCase() + it.type.slice(1) : GROUP[it.group].name);
-  set('standing', it.contrib ? 'Contributed, not ranked' : it.rank ? 'Rank ' + it.rank + ' of ' + it.of + ' by cosine' : 'Not ranked');
+  set('standing', it.rank ? 'Rank ' + it.rank + ' of ' + it.of + ' by cosine' : 'Not ranked');
   set('cosine', f3(it.cosine));
   set('english', it.en);
   set('target-name', LANG[state.lang]);
@@ -303,7 +302,7 @@ function drawRuler() {
       const g = sv('g');
       const cur = sv('circle', {class: 'cur', cx, cy, r: r + 5});
       const ring = sv('circle', {class: 'ring', cx, cy, r: r + 5});
-      const vis = sv('circle', {class: 'rdot ' + k + (it.contrib ? ' contrib' : ''), cx, cy, r, 'data-id': it.id});
+      const vis = sv('circle', {class: 'rdot ' + k, cx, cy, r, 'data-id': it.id});
       const hit = sv('circle', {class: 'hit', cx, cy, r: HIT, tabindex: '0', role: 'button', 'data-id': it.id});
       hit.setAttribute('aria-label', ariaOf(it) + '. Opens in the sentence reader.');
       g.append(cur, ring, vis, hit); svg.append(g);

@@ -58,14 +58,6 @@ export function reduce(s, ev) {
   }
 }
 
-// Where a cosine sits against the page's own reference lines for that language (neutral wording, no verdict).
-export function placement(cos, p95, median) {
-  if (!(typeof cos === 'number' && isFinite(cos))) return '';
-  if (cos < p95) return 'below the random-pair p95: in the range where 95% of mismatched pairs sit';
-  if (cos < median) return 'between the random-pair p95 and the faithful median';
-  return 'at or above the faithful median';
-}
-
 // Same-origin model base only (the page never fetches from another host); returns an absolute URL ending in '/' or null.
 export function resolveBase(base, pageUrl) {
   try {

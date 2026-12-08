@@ -31,6 +31,18 @@ def feel_positions(feel):
     return pos, rows[0]['difference_type'], rows[0]['cosine']
 
 
+def bad_positions(ex, feel):
+    """where each ranked off row sits against the faithful rows: below the faithful min, inside the faithful range
+    [min, max], and above the faithful median (a subset of 'inside' unless above the max). Descriptive only; no threshold is tuned."""
+    rk, g = ex['ranking'], feel['good_cosine']
+    off = [e['cosine'] for e in ex['examples'] if e['label_intended'] != 'good']
+    pos = {'below': sum(c < g['min'] for c in off), 'inside': sum(g['min'] <= c <= g['max'] for c in off),
+           'above_median': sum(c > rk['median_good_cosine'] for c in off)}
+    if pos['above_median'] != rk['n_bad_above_median_good'] or len(off) != rk['n_bad']:
+        raise ValueError('off-row positions disagree with the ranking block: %r vs %r' % (pos, rk))
+    return pos
+
+
 NUM = {1: 'one', 2: 'two', 3: 'three', 4: 'four', 5: 'five'}
 
 
@@ -77,7 +89,9 @@ def build(view=VIEW, short=None):
         all_clear &= real['frac_good_above_p95'] == 1.0 and real['frac_bad_above_p95'] == 1.0
         out['pairs'][p] = {'random_mean': b['mean'], 'random_p95': b['p95'], 'good_mean': rk['mean_good_cosine'], 'bad_mean': rk['mean_bad_cosine'],
                            'n_bad_above_median_good': rk['n_bad_above_median_good'], 'n_bad': rk['n_bad'],
-                           'n_good': rk['n_good'], 'removal': removal(view, p, name, rk, short),
+                           'n_good': rk['n_good'], 'median_good': rk['median_good_cosine'],
+                           'n_bad_below_good_min': bad_positions(d['examples_en'], F)['below'],
+                           'n_bad_in_good_range': bad_positions(d['examples_en'], F)['inside'], 'removal': removal(view, p, name, rk, short),
                            'good_min': F['good_cosine']['min'], 'good_max': F['good_cosine']['max'], 'feel': pos, 'lowest': {'type': low_t, 'cosine': low_c}, 'n_feel': F['feel_cosine']['n']}
         rand.append('%s %s / %s' % (p, f3(b['mean']), f3(b['p95'])))
         means.append('%s %s vs %s' % (p, f3(rk['mean_good_cosine']), f3(rk['mean_bad_cosine'])))
@@ -118,13 +132,14 @@ def short_cards(out, data):
     counts = ' and '.join('%d of %d in %s' % (above[p], n_rank[p], name) for p, name in PAIRS)
     good_text = ('Every pair we ranked scores above almost all random pairings: ' if all_clear else
                  'Most pairs we ranked score above almost all random pairings: ') + counts + '.'
-    lifted = [(p, name) for p, name in PAIRS if P[p]['n_bad_above_median_good'] > 0]
-    bad_text = 'Subtly wrong translations score lower on average, but the ruler only weakly separates them.'
-    if len(lifted) == 1:
-        p, name = lifted[0]
-        bad_text += ' In %s, %d of %d still beat the middle faithful score.' % (name, P[p]['n_bad_above_median_good'], P[p]['n_bad'])
-    elif lifted:
-        bad_text += ' In both languages, some still beat the middle faithful score.'
+    # per language, how many off rows fall inside the faithful range (the
+    # overlap) and how many beat the middle faithful score (the pre-registered headline count, unchanged)
+    def overlap(i, p, name):
+        q = P[p]; k_in, k_up, n = q['n_bad_in_good_range'], q['n_bad_above_median_good'], q['n_bad']
+        return '%s %s %s%s, %s above%s' % ('In' if i == 0 else 'in', name, '%d of %d' % (k_in, n) if k_in else 'none of %d' % n,
+                                          ' fall inside the faithful range' if i == 0 else '', k_up if k_up else 'none', ' its middle' if i == 0 else '')
+    bad_text = 'Subtly wrong translations score lower on average, but the ruler only weakly separates them. ' + '; '.join(
+        overlap(i, p, name) for i, (p, name) in enumerate(PAIRS)) + '.'
     low = {p: P[p]['lowest']['type'] for p, _ in PAIRS}
     feel_text = 'Some feel changes score like faithful translations and some fall below them; ' + (
         'the %s example scores lowest in both languages.' % low['zh'] if low['zh'] == low['hi'] else
@@ -133,9 +148,13 @@ def short_cards(out, data):
     # the faithful range
     strip_good = [{'label': name, 'dots': ['in'] * above[p] + ['out'] * (n_rank[p] - above[p]),
                    'count': '%d of %d above the random band' % (above[p], n_rank[p])} for p, name in PAIRS]
-    strip_bad = [{'label': name, 'dots': ['in'] * P[p]['n_bad_above_median_good'] + ['out'] * (P[p]['n_bad'] - P[p]['n_bad_above_median_good']),
-                  'count': '%d of %d above the middle faithful score \u00b7 off %s vs faithful %s' % (
-                      P[p]['n_bad_above_median_good'], P[p]['n_bad'], f3(P[p]['bad_mean']), f3(P[p]['good_mean']))} for p, name in PAIRS]
+    # off-row strip, lowest first: hollow = below the faithful range, filled = inside it, ringed = above the middle faithful score
+    strip_bad = [{'label': name, 'dots': ['out'] * P[p]['n_bad_below_good_min']
+                  + ['in'] * (P[p]['n_bad'] - P[p]['n_bad_below_good_min'] - P[p]['n_bad_above_median_good'])
+                  + ['above'] * P[p]['n_bad_above_median_good'],
+                  'count': '%d of %d inside the faithful range \u00b7 %d above its middle \u00b7 off mean %s vs faithful mean %s' % (
+                      P[p]['n_bad_in_good_range'], P[p]['n_bad'], P[p]['n_bad_above_median_good'], f3(P[p]['bad_mean']), f3(P[p]['good_mean']))}
+                 for p, name in PAIRS]
     strip_feel = [{'label': name, 'dots': ['out'] * len(P[p]['feel']['below']) + ['in'] * len(P[p]['feel']['inside']) + ['above'] * len(P[p]['feel']['above']),
                    'count': '%d of %d within the faithful range' % (len(P[p]['feel']['inside']), P[p]['n_feel'])} for p, name in PAIRS]
     return [
@@ -144,7 +163,7 @@ def short_cards(out, data):
          'strip': strip_good, 'key': 'filled dot = scores above the grey band where almost all random pairs fall'},
         {'cls': 'f-bad', 'verdict': None, 'title': 'Subtle mistakes: only weakly told apart', 'text': bad_text,
          'points': [], 'nums': None,
-         'strip': strip_bad, 'key': 'filled dot = a subtly wrong pair scoring above the middle faithful score'},
+         'strip': strip_bad, 'key': 'filled dot = inside the range the faithful pairs span; ringed = also above the middle faithful score; hollow = below it'},
         {'cls': 'f-feel', 'verdict': None, 'title': 'Changes in feel: some show, some hide', 'text': feel_text,
          'points': [], 'nums': None,
          'strip': strip_feel, 'key': 'filled dot = within the range the faithful pairs span; hollow = below it'},

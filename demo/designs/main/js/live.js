@@ -4,7 +4,7 @@
 // Reference lines for a scored pair come from the page's own examples_view JSON (random-pair mean/p95, faithful median), never constants.
 // Typed text is never stored (no localStorage, no form submission, autocomplete and spellcheck off), never logged and never leaves the
 // tab: it goes to the worker by postMessage only. All text goes through textContent.
-import {NOTICE, initial, reduce, deviceVerdict, failKind, placement, resolveBase, gtHref} from './live_state.js';
+import {NOTICE, initial, reduce, deviceVerdict, failKind, resolveBase, gtHref} from './live_state.js';
 
 const $ = s => document.querySelector(s);
 const sw = $('#live-switch'), panel = $('#live-panel'), notice = $('#live-notice'), msg = $('#live-msg');
@@ -161,11 +161,6 @@ async function showScore(m) {
     for (const [cls, text] of [['k-you', 'your pair ' + f3(m.cos)], ['k-rand', 'random pairs: mean ' + f3(r.mean) + ', 95% below ' + f3(r.p95) + ' (n=' + r.n + ')'],
       ['k-med', 'faithful median ' + f3(r.median) + ' (n=' + r.nGood + ')']]) { const li = document.createElement('li'); li.className = cls; li.textContent = text; keys.append(li); }
     out.append(keys);
-    out.append(para('Your pair sits ' + placement(m.cos, r.p95, r.median) + '.'));
-    const notes = document.createElement('ul'); notes.className = 'caveat pts';
-    // review notes are in About
-    for (const t of ['Reference lines: this page\'s ranked ' + LANG[lang] + ' examples, not your pair.']) { const li = document.createElement('li'); li.textContent = t; notes.append(li); }
-    out.append(notes);
   } else out.append(para('The reference lines did not load; the cosine above stands alone.', 'muted'));
   out.hidden = false;
 }
