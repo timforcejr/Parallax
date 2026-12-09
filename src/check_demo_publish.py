@@ -193,7 +193,7 @@ VENDOR_PINS = {
 TEXT_PATHS = frozenset({'vendor/three/LICENSE'})          # extensionless text files allowed by exact path (sha-pinned above)
 # The class report shipped as demo/designs/main/report.pdf (site: report.pdf), 2026-12-08: the paper names its authors, so the public-repo
 # name scanners exempt exactly that path with exactly this sha256; any other bytes fail.
-REPORT_PDF_SHA256 = 'd58ab64c3099b2314a078309a0b1b715b3240ccd0263a12b3e3e96330098c455'
+REPORT_PDF_SHA256 = 'f98b7b936096ba9fc57697ff3b5011075f7a0b22b3393680782f57b90d41918b'
 BINARY_MAGIC = {'report.pdf': b'%PDF-'}                    # opt-in paper: the only non-scorer binary, by exact path + magic
 BINARY_INNER = frozenset(s for s in MODEL_SUFFIX) | frozenset({
     '.npz', '.npy', '.pkl', '.pickle', '.joblib', '.dat', '.vec', '.kv', '.model', '.gz', '.tgz', '.zip', '.tar', '.bz2', '.xz',
