@@ -9,3 +9,4 @@ vendor/three/*
 examples_view/*.json
 favicon.svg
 og-image.svg
+report.pdf

@@ -27,9 +27,9 @@ writing; fidelity.json's Hindi shift is recomputed from the report's per-pair ro
 the in-browser draft translators are removed (page, JS, CSS and this exporter's copy step); the page
 links to Google Translate instead (new tab, language pair only).
 
---with-report (opt-in) copies main.pdf to <out>/report.pdf
-(sha-pinned in ALLOWLIST.txt) and turns the report block's data-report-slot into a 'Download the paper' link; the default build has
-neither the PDF nor the link.
+--with-report [PDF] copies a paper (default main.pdf) to <out>/report.pdf (sha-pinned in ALLOWLIST.txt).
+2026-12-08: the default build already ships demo/designs/main/report.pdf (PAGES_ALLOWLIST.txt) with index.html's 'Read the report
+(PDF)' link to ./report.pdf; report_link puts the 'Ask the team for the PDF.' slot text back only if a build has no report.pdf.
 
 About is a SEPARATE page, about.html (in PAGES_ALLOWLIST.txt; check_demo_publish.HTML_PAGES are the only
 pages), linked from index.html's footer and linking back. Every page gets the content-hash ?v= cache-bust; only index.html gets
@@ -37,7 +37,7 @@ js/static_mode.js and the footer comment. The baked About lines (<ul id="about-d
 
 every export writes <out>/MANIFEST.sha256 (sha256sum format, sorted, one line per exported file
 including ALLOWLIST.txt, excluding itself) from the exporter's own list of written files, after checking the tree holds exactly those
-files; the scorer lines appear only for --publish-scorer, report.pdf only for --with-report (a --with-scorer preview's scorer/ is left
+files; the scorer lines appear only for --publish-scorer, report.pdf whenever the export ships one (a --with-scorer preview's scorer/ is left
 out, so the checker fails that tree twice). src/check_demo_publish.py and CI require the published tree to equal it exactly, and
 src/manifest_diff.sh shows which published files a delivery changes.
     export_static_site.py --out DIR --write-manifest     # rewrite DIR/MANIFEST.sha256 for DIR
@@ -69,7 +69,9 @@ MAIN = DESIGNS / 'main'                                # the only published desi
 MAX_BYTES = 20 * 1024 * 1024
 REPORT_PDF = ROOT / 'main.pdf'         # copied only with --with-report
 REPORT_SLOT = '<p data-report-slot>Ask the team for the PDF.</p>'
-REPORT_LINK = '<p data-report-slot><a class="cta" href="report.pdf" download>Download the paper</a> (PDF)</p>'
+# 2026-12-08: the class report ships by default (demo/designs/main/report.pdf, in PAGES_ALLOWLIST.txt) and index.html carries this
+# plain relative link; an export without <out>/report.pdf gets the slot text back instead of a dead link.
+REPORT_LINK = '<p data-report-slot><a href="./report.pdf">Read the report (PDF)</a></p>'
 DENY_PATH = re.compile(r'(?i)Indic[M]T|toxic|r[8]9|code[x]\.log|statu[s]\.md|bad[_]translation|\.env|token|\.bin$|\.vocab\.json$|calibration|\.png$|README')
 DENY_TEXT = re.compile(r'(?i)Indic[M]T|code[x]\.log|statu[s]\.md|bad[_]translation|/Stor[a]ge/|BEGIN [A-Z ]*PRIVATE KEY')
 SCORER_MODEL = 'C1_wint8_pc'                       # gate-v2 PASS candidate (outputs/eval/scorer_wint8_fidelity.json)
@@ -203,8 +205,9 @@ def cache_bust(html, out):
 
 
 def report_link(html, out):
-    """the 'Download the paper' link exists only when <out>/report.pdf does; otherwise the slot keeps 'Ask the team for the PDF.'"""
-    return html.replace(REPORT_SLOT, REPORT_LINK, 1) if (out / 'report.pdf').is_file() else html
+    """The 'Read the report (PDF)' link exists only when <out>/report.pdf does; otherwise the slot reads 'Ask the team for the PDF.'"""
+    if (out / 'report.pdf').is_file(): return html.replace(REPORT_SLOT, REPORT_LINK, 1)
+    return html.replace(REPORT_LINK, REPORT_SLOT, 1)
 
 
 def source_of(rel, site=MAIN):

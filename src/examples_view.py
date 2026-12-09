@@ -81,14 +81,22 @@ SHOWN_SEED = 0
 METHODS = ("pca3", "autoencoder", "tsne", "umap")
 DECIMALS = 4
 
-# Separate group: not ranked, not scored, direction unconfirmed; (d) may be a paste artifact (lost vowel signs).
+# Separate group: not ranked, not scored, direction unconfirmed. (d) dropped (lost vowel signs,
+# no original available; the report dropped it in 36d4e0b); DROPPED_CONTRIB removes it from already-built JSON.
 CONTRIB_HI = [
     dict(id="hi-contrib-a", hindi="उसने मेरी नाक में दम कर दिया है", english="He has gone on my nose"),
     dict(id="hi-contrib-b", hindi="मैं कोई आम आदमी नहीं हूँ", english="I am not a mango man"),
     dict(id="hi-contrib-c", hindi="मैं स्टोर करने के लिए जाने की जरूरत है", english="I need to go to the store"),
-    dict(id="hi-contrib-d", hindi="बना कसी कमत के भाषा सेवाआ का उपयोग करने के लए, अपने आइड काडर् पर दए नंबर पर कॉल कर।",
-         english="To access language services at no cost to you, call the number on your ID card."),
 ]
+CONTRIB_NOTE = "Verbatim, native-supplied 2026-12-03; unranked, not scored, direction unconfirmed."
+# contributed rows removed from built JSON by `--drop-contrib DIR` (letter suffix, so both the source ids hi-contrib-* and the
+# scrubbed display ids hi-contrib-* match), and the note sentence that described the dropped row. Contributed rows are outside
+# every ranked statistic, so nothing else in the document changes.
+DROPPED_CONTRIB = ("d",)
+DROPPED_NOTE_TAIL = "; (d) may be a paste artifact (lost vowel signs)."
+DROP_NOTE = ("contributed row (d) dropped (lost vowel signs, no original available); "
+             "unranked, so no ranked number changes")
+CONTRIB_KEYS = ("contributed", "contributed")
 
 
 # ---------------------------------------------------------------- ranking (pure)
@@ -303,8 +311,7 @@ def build_pair_json(pair, rows, cos, pts, X, per_ex, layouts):
                layouts=lay)
     if pair == "hi":
         doc["contributed"] = dict(
-            note="Verbatim, native-supplied 2026-12-03; unranked, not scored, direction unconfirmed; "
-                 "(d) may be a paste artifact (lost vowel signs).",
+            note=CONTRIB_NOTE,
             items=[dict(i, label=LABEL) for i in CONTRIB_HI])
     return doc
 
@@ -443,12 +450,56 @@ def relabel_dir(d):
     return sorted(changed)
 
 
+def drop_contrib_doc(doc):
+    """remove the DROPPED_CONTRIB rows from a built doc's contributed group and the note sentence about them. Returns the ids
+    removed (empty when there is nothing to do). Pure: only the contributed group changes."""
+    removed = []
+    for key in CONTRIB_KEYS:
+        g = doc.get(key)
+        if not g:
+            continue
+        keep = [i for i in g["items"] if i["id"].rsplit("-", 1)[-1] not in DROPPED_CONTRIB]
+        removed += [i["id"] for i in g["items"] if i not in keep]
+        g["items"] = keep
+        if g.get("note", "").endswith(DROPPED_NOTE_TAIL):
+            g["note"] = g["note"][:-len(DROPPED_NOTE_TAIL)] + "."
+            removed = removed or ["note"]
+    return removed
+
+
+def drop_contrib_dir(d):
+    """apply drop_contrib_doc to examples_en_*.json in `d` (same serialisation as run_pair, so every other byte is kept) and
+    record it in the data doc's sidecar (rule 5). Idempotent. Returns changed names."""
+    changed = []
+    for p in sorted(Path(d).glob("examples_en_*.json")):
+        if p.name.endswith(".provenance.json"):
+            continue
+        doc = json.loads(p.read_text(encoding="utf-8"))
+        removed = drop_contrib_doc(doc)
+        if not removed:
+            continue
+        p.write_text(json.dumps(doc, ensure_ascii=False, sort_keys=True, separators=(",", ":")), encoding="utf-8")
+        changed.append(p.name)
+        side = Path(str(p) + ".provenance.json")
+        if side.is_file():
+            sc = json.loads(side.read_text(encoding="utf-8"))
+            sc["contrib_drop"] = dict(script="src/examples_view.py --drop-contrib", note=DROP_NOTE,     # a count: the id is not re-shipped
+                                      n_removed=sum(1 for i in removed if i != "note"))
+            side.write_text(json.dumps(sc, indent=2, sort_keys=True), encoding="utf-8")
+            changed.append(side.name)
+    return changed
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--out", default=str(REPO_ROOT / "demo/site/examples_view"))
     ap.add_argument("--pairs", nargs="+", default=["zh", "hi"], choices=["zh", "hi"])
     ap.add_argument("--relabel", metavar="DIR", help="rewrite superseded labels and hedged reading notes in built JSON in DIR, then exit")
+    ap.add_argument("--drop-contrib", metavar="DIR", help="remove the dropped contributed rows (DROPPED_CONTRIB) from built JSON in DIR, then exit")
     a = ap.parse_args(argv)
+    if a.drop_contrib:
+        print("dropped", drop_contrib_dir(a.drop_contrib) or "nothing")
+        return
     if a.relabel:
         print("relabelled", relabel_dir(a.relabel) or "nothing")
         return

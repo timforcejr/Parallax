@@ -101,7 +101,7 @@
    "cls": "f-good",
    "verdict": null,
    "title": "Real translations stand out from random pairs",
-   "text": "Every pair we ranked scores above almost all random pairings: 18 of 18 in Chinese and 19 of 19 in Hindi.",
+   "text": null,
    "points": [],
    "nums": null,
    "strip": [
@@ -154,14 +154,13 @@
      ],
      "count": "19 of 19 above the random band"
     }
-   ],
-   "key": "filled dot = scores above the grey band where almost all random pairs fall"
+   ]
   },
   {
    "cls": "f-bad",
    "verdict": null,
    "title": "Subtle mistakes: only weakly told apart",
-   "text": "Subtly wrong translations score lower on average, but the ruler only weakly separates them. In Chinese 3 of 8 fall inside the faithful range, none above its middle; in Hindi 8 of 9, 3 above.",
+   "text": null,
    "points": [],
    "nums": null,
    "strip": [
@@ -194,14 +193,13 @@
      ],
      "count": "8 of 9 inside the faithful range \u00b7 3 above its middle \u00b7 off mean 0.769 vs faithful mean 0.833"
     }
-   ],
-   "key": "filled dot = inside the range the faithful pairs span; ringed = also above the middle faithful score; hollow = below it"
+   ]
   },
   {
    "cls": "f-feel",
    "verdict": null,
    "title": "Changes in feel: some show, some hide",
-   "text": "Some feel changes score like faithful translations and some fall below them; the idiom example scores lowest in both languages.",
+   "text": null,
    "points": [],
    "nums": null,
    "strip": [
@@ -227,8 +225,21 @@
      ],
      "count": "4 of 5 within the faithful range"
     }
-   ],
-   "key": "filled dot = within the range the faithful pairs span; hollow = below it"
+   ]
+  }
+ ],
+ "legend": [
+  {
+   "dot": "in",
+   "text": "Filled dot: above the grey band where almost all random pairs fall (first card); inside the range the faithful pairs span (second and third cards)."
+  },
+  {
+   "dot": "above",
+   "text": "Ringed dot: inside the faithful range and above its middle score."
+  },
+  {
+   "dot": "out",
+   "text": "Hollow dot: below the faithful range."
   }
  ]
 }

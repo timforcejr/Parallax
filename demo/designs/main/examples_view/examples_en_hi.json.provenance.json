@@ -1,4 +1,9 @@
 {
+  "contrib_drop": {
+    "n_removed": 1,
+    "note": "contributed row (d) dropped (lost vowel signs, no original available); unranked, so no ranked number changes",
+    "script": "src/examples_view.py --drop-contrib"
+  },
   "display_notes": {
     "n_changed": 3,
     "note": "reading notes drop the word 'unsure' and the 6 notes left as fragments are reworded as plain sentences (NOTE_REWRITES); contributed note tail fixed; text only",

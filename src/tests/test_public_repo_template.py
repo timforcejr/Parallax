@@ -352,7 +352,7 @@ def test_ai_usage_is_short_and_drops_unverified_claim():
     assert 'student data' not in text
     assert 'Reported numbers come from recorded runs' in text and 'Every reported number' not in text
     assert 'A person approved every push to this repository.' in text and 'A human approved' not in text
-    assert ('Example sentences were drafted by an LLM and reviewed by native speakers; four Hindi examples were contributed '
+    assert ('Example sentences were drafted by an LLM and reviewed by native speakers; three Hindi examples were contributed '
             'by a native speaker.') in ' '.join(text.split())
 
 

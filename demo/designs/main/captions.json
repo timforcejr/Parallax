@@ -5,7 +5,7 @@
     "moved": "Shows where meaning moved, not a judgement of the translation.",
     "hi": "Hindi: word links checked by a native speaker, descriptive only.",
     "zh": "Chinese: word links checked by a native speaker, descriptive only.",
-    "field": "Contributed Hindi examples (a)-(d): native-supplied, unranked and not scored; (d) provisional; no 3-D points exist for them.",
+    "field": "Contributed Hindi examples (a)-(c): native-supplied, unranked and not scored; no 3-D points exist for them.",
     "layout": "The 3-D picture is a layout, not a score. Cosine is the cosine of the two LaBSE sentence vectors, computed in the original space.",
     "licence": "MUSE-derived maps and dictionary links: CC BY-NC 4.0, non-commercial use only."
   }

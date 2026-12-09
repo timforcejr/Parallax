@@ -123,81 +123,80 @@
   <section class="chapter" id="findings" aria-labelledby="find-title">
     <h2 id="find-title">What the ruler shows</h2>
     <ul class="findings" id="find-cards"></ul>
+    <ul class="find-key" id="find-key" aria-label="Dot key" hidden></ul>
   </section>
 
   <section id="method" class="chapter" aria-labelledby="method-title">
-    <h2 id="method-title">From brain signals to sentences</h2>
-    <div class="method-grid diagrams">
-      <aside class="inspiration"><span class="label">The inspiration</span><h3>Two kinds of signal.<br>One space.</h3>
-        <svg class="dg dg-l" viewBox="0 0 340 290" role="img" aria-labelledby="dgL-title" aria-describedby="dgL-desc">
-          <title id="dgL-title">How brain signals are decoded into words</title>
-          <desc id="dgL-desc">Training: a word the person heard or read goes through the fixed T5-large model to give vector a; the brain recording of that moment goes through a decoder model to give vector b; training pulls b toward a. Test: a new recording gives b, every word in a list gets its a, and the word whose a is closest to b is the decoded word.</desc>
-          <defs><marker id="dgL-arr" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path class="dg-head" d="M0,0 L8,4 L0,8 z"/></marker></defs>
-          <text class="dg-lane" x="4" y="16">TRAINING</text>
-          <g class="dg-a"><title>The word the person heard or read.</title><rect class="dg-box" x="4" y="26" width="84" height="36" rx="6"/><text class="dg-t" x="46" y="44">Text</text></g>
-          <g class="dg-a"><title>A pretrained text model, held fixed, that gives each word its vector a.</title><rect class="dg-box" x="104" y="26" width="84" height="36" rx="6"/><text class="dg-t" x="146" y="44"><tspan x="146" dy="-.6em">Fixed</tspan><tspan x="146" dy="1.2em">T5-large</tspan></text></g>
-          <g class="dg-a"><title>Vector a: the fixed T5-large word vector.</title><circle class="dg-dot" cx="212" cy="44" r="12"/><text class="dg-t" x="212" y="44">a</text></g>
-          <g class="dg-b"><title>A short EEG or MEG window recorded as the word was heard or read.</title><rect class="dg-box" x="4" y="78" width="84" height="36" rx="6"/><text class="dg-t" x="46" y="96"><tspan x="46" dy="-.6em">Brain</tspan><tspan x="46" dy="1.2em">recording</tspan></text></g>
-          <g class="dg-b"><title>A network trained to turn that window into vector b.</title><rect class="dg-box" x="104" y="78" width="84" height="36" rx="6"/><text class="dg-t" x="146" y="96"><tspan x="146" dy="-.6em">Decoder</tspan><tspan x="146" dy="1.2em">model</tspan></text></g>
-          <g class="dg-b"><title>Vector b: the decoder's output.</title><circle class="dg-dot" cx="212" cy="96" r="12"/><text class="dg-t" x="212" y="96">b</text></g>
-          <path class="dg-line" d="M88,44 H102" marker-end="url(#dgL-arr)"/>
-          <path class="dg-line" d="M188,44 H198" marker-end="url(#dgL-arr)"/>
-          <path class="dg-line" d="M88,96 H102" marker-end="url(#dgL-arr)"/>
-          <path class="dg-line" d="M188,96 H198" marker-end="url(#dgL-arr)"/>
-          <path class="dg-line" d="M212,84 V58" marker-end="url(#dgL-arr)"/>
-          <g class="dg-n"><title>A cosine-based loss pulls b toward its own word's a and away from other words.</title><text class="dg-t" x="290" y="70">Pull b closer</text></g>
-          <line class="dg-sep" x1="4" y1="132" x2="336" y2="132"/>
-          <text class="dg-lane" x="4" y="150">TEST</text>
-          <g class="dg-b"><title>A brain window the decoder has not been trained on.</title><rect class="dg-box" x="4" y="160" width="84" height="36" rx="6"/><text class="dg-t" x="46" y="178"><tspan x="46" dy="-.6em">New</tspan><tspan x="46" dy="1.2em">recording</tspan></text></g>
-          <g class="dg-b"><title>The trained decoder turns it into b.</title><rect class="dg-box" x="104" y="160" width="84" height="36" rx="6"/><text class="dg-t" x="146" y="178"><tspan x="146" dy="-.6em">Decoder</tspan><tspan x="146" dy="1.2em">model</tspan></text></g>
-          <g class="dg-b"><title>Vector b for the new recording.</title><circle class="dg-dot" cx="212" cy="178" r="12"/><text class="dg-t" x="212" y="178">b</text></g>
-          <g class="dg-a"><title>Every candidate word in the test vocabulary.</title><rect class="dg-box" x="4" y="212" width="84" height="36" rx="6"/><text class="dg-t" x="46" y="230">Word list</text></g>
-          <g class="dg-a"><title>The same fixed model gives every listed word its a.</title><rect class="dg-box" x="104" y="212" width="84" height="36" rx="6"/><text class="dg-t" x="146" y="230"><tspan x="146" dy="-.6em">Fixed</tspan><tspan x="146" dy="1.2em">T5-large</tspan></text></g>
-          <g class="dg-a"><title>One vector a per listed word.</title><circle class="dg-dot" cx="216" cy="226" r="12"/><circle class="dg-dot" cx="212" cy="230" r="12"/><text class="dg-t" x="212" y="230">a</text></g>
-          <path class="dg-line" d="M88,178 H102" marker-end="url(#dgL-arr)"/>
-          <path class="dg-line" d="M188,178 H198" marker-end="url(#dgL-arr)"/>
-          <path class="dg-line" d="M88,230 H102" marker-end="url(#dgL-arr)"/>
-          <path class="dg-line" d="M188,230 H198" marker-end="url(#dgL-arr)"/>
-          <path class="dg-line" d="M224,182 L242,197" marker-end="url(#dgL-arr)"/>
-          <path class="dg-line" d="M228,221 L242,211" marker-end="url(#dgL-arr)"/>
-          <path class="dg-line" d="M290,222 V242" marker-end="url(#dgL-arr)"/>
-          <g class="dg-n"><title>Cosine finds the a nearest to b.</title><rect class="dg-box" x="244" y="186" width="92" height="36" rx="6"/><text class="dg-t" x="290" y="204">Closest a</text></g>
-          <g class="dg-n"><title>The word behind that a is the guess.</title><rect class="dg-box" x="244" y="244" width="92" height="36" rx="6"/><text class="dg-t" x="290" y="262">Decoded word</text></g>
-        </svg>
-        <p class="dg-legend">Training pulls b toward a. At test, the word whose a sits closest to b is the guess.</p>
-        <cite>d&rsquo;Ascoli et al. (2025)<br>Nature Communications 16, 10521</cite>
-      </aside>
-      <div class="system">
-        <span class="label">What we built</span>
-        <svg class="dg dg-r" viewBox="0 0 360 300" role="img" aria-labelledby="dgR-title" aria-describedby="dgR-desc">
-          <title id="dgR-title">What our experiment does</title>
-          <desc id="dgR-desc">Text in each language trains its own word space. A rotation learned from a bilingual dictionary carries Chinese and Hindi words into English coordinates, giving one shared word space. Each sentence pair goes two ways: LaBSE scores it by cosine (the ruler), and its words are drawn from the shared space in 3-D (the 3-D view).</desc>
-          <defs><marker id="dgR-arr" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path class="dg-head" d="M0,0 L8,4 L0,8 z"/></marker></defs>
-          <g class="dg-b"><title>English, Chinese and Hindi Wikipedia text, plus IndicCorp for Hindi.</title><rect class="dg-box" x="10" y="10" width="150" height="44" rx="8"/><text class="dg-t" x="85" y="32">Text per language</text></g>
-          <g class="dg-b"><title>A fastText skip-gram model, Word2Vec-style, gives every word one 300-number vector, one model per language.</title><rect class="dg-box" x="10" y="90" width="150" height="44" rx="8"/><text class="dg-t" x="85" y="112">Learn each language</text></g>
-          <g class="dg-b"><title>A rotation fit on MUSE dictionary pairs (Procrustes) carries Chinese and Hindi words onto English.</title><rect class="dg-box" x="10" y="170" width="150" height="44" rx="8"/><text class="dg-t" x="85" y="192">Match words</text></g>
-          <g class="dg-b"><title>One 300-number word space in English coordinates; small encoders also map words in context into it.</title><rect class="dg-box" x="10" y="250" width="150" height="44" rx="8"/><text class="dg-t" x="85" y="272">Shared word space</text></g>
-          <g class="dg-b"><title>An English sentence and its Chinese or Hindi translation, as in the sentence reader.</title><rect class="dg-box" x="200" y="10" width="140" height="44" rx="8"/><text class="dg-t" x="270" y="32">Sentence pairs</text></g>
-          <g class="dg-key" id="dgR-ruler"><title>LaBSE, a pretrained multilingual sentence model, scores each pair by cosine from 0 to 1.</title><rect class="dg-box" x="200" y="130" width="140" height="44" rx="8"/><text class="dg-t" x="270" y="152">The ruler</text></g>
-          <g class="dg-key" id="dgR-3d"><title>Each pair's words and their neighbours drawn in 3-D by PCA, autoencoder, t-SNE or UMAP.</title><rect class="dg-box" x="200" y="250" width="140" height="44" rx="8"/><text class="dg-t" x="270" y="272">The 3-D view</text></g>
-          <path class="dg-line" d="M85,54 V88" marker-end="url(#dgR-arr)"/>
-          <path class="dg-line" d="M85,134 V168" marker-end="url(#dgR-arr)"/>
-          <path class="dg-line" d="M85,214 V248" marker-end="url(#dgR-arr)"/>
-          <path class="dg-line" d="M160,272 H198" marker-end="url(#dgR-arr)"/>
-          <path class="dg-line" d="M270,54 V128" marker-end="url(#dgR-arr)"/>
-          <path class="dg-line" d="M340,32 H352 V272 H342" marker-end="url(#dgR-arr)"/>
-        </svg>
-        <p class="dg-legend">Open a pair in the <a href="#reader">sentence reader</a>.</p>
-        <details><summary>Compare the language pairs</summary><table><caption>Mean cosine distance in the aligned word space</caption><thead><tr><th scope="col">English with</th><th scope="col">Matched</th><th scope="col">Within-language reference</th></tr></thead><tbody id="lang-rows"></tbody></table></details>
-        <details><summary>Compare the small encoders</summary><p>How often each small encoder finds the right word first, on word pairs it never saw (worse of two runs; bar: 0.10).</p><ul class="enc" id="enc"></ul></details>
-      </div>
+    <span class="label sys-kicker">The system</span>
+    <h2 id="method-title">How it works</h2>
+    <figure class="sys" id="sys">
+        <svg class="sys-svg sys-wide" viewBox="0 40 1040 450" role="img" aria-label="Overview of the system: corpora, word spaces, rotation, shared space and outputs" aria-describedby="sys-desc">
+          <defs><marker id="sys-wide-arr" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path class="dg-head" d="M0,0 L8,4 L0,8 z"/></marker></defs>
+          <g class="dg-n" data-node="en"><rect class="dg-box" x="20" y="141" width="200" height="50" rx="6"/><text class="dg-t" x="120" y="166"><tspan x="120" dy="-0.6em">English corpus</tspan><tspan x="120" dy="1.2em">(Wikipedia)</tspan></text></g>
+          <g class="dg-n" data-node="zhc"><rect class="dg-box" x="20" y="225" width="200" height="50" rx="6"/><text class="dg-t" x="120" y="250"><tspan x="120" dy="-0.6em">Chinese corpus</tspan><tspan x="120" dy="1.2em">(Wikipedia, jieba)</tspan></text></g>
+          <g class="dg-n" data-node="hic"><rect class="dg-box" x="20" y="309" width="200" height="50" rx="6"/><text class="dg-t" x="120" y="334"><tspan x="120" dy="-0.6em">Hindi corpus</tspan><tspan x="120" dy="1.2em">(Wikipedia + IndicCorp)</tspan></text></g>
+          <g class="dg-n" data-node="ens"><rect class="dg-box" x="261" y="141" width="150" height="50" rx="6"/><text class="dg-t" x="336" y="166"><tspan x="336" dy="-0.6em">English static</tspan><tspan x="336" dy="1.2em">space (300-d)</tspan></text></g>
+          <g class="dg-n" data-node="zhs"><rect class="dg-box" x="261" y="225" width="150" height="50" rx="6"/><text class="dg-t" x="336" y="250"><tspan x="336" dy="-0.6em">Chinese static</tspan><tspan x="336" dy="1.2em">space (300-d)</tspan></text></g>
+          <g class="dg-n" data-node="his"><rect class="dg-box" x="261" y="309" width="150" height="50" rx="6"/><text class="dg-t" x="336" y="334"><tspan x="336" dy="-0.6em">Hindi static</tspan><tspan x="336" dy="1.2em">space (300-d)</tspan></text></g>
+          <g class="dg-n" data-node="proc"><rect class="dg-box" x="440" y="267" width="180" height="50" rx="6"/><text class="dg-t" x="530" y="292"><tspan x="530" dy="-0.6em">Procrustes rotation W</tspan><tspan x="530" dy="1.2em">(MUSE seed dictionary)</tspan></text></g>
+          <g class="dg-key" data-node="shared"><rect class="dg-box" x="640" y="163" width="160" height="150" rx="6"/><text class="dg-t" x="720" y="238"><tspan x="720" dy="-1.8em">Frozen shared</tspan><tspan x="720" dy="1.2em">300-d space</tspan><tspan x="720" dy="1.2em">(English</tspan><tspan x="720" dy="1.2em">coordinates)</tspan></text></g>
+          <g class="dg-n" data-node="tr"><rect class="dg-box" x="380" y="51" width="300" height="50" rx="6"/><text class="dg-t" x="530" y="76"><tspan x="530" dy="-0.6em">LaBSE / XLM-R (pretrained,</tspan><tspan x="530" dy="1.2em">multilingual; no rotation needed)</tspan></text></g>
+          <g class="dg-n" data-node="cust"><rect class="dg-box" x="350" y="407" width="300" height="66" rx="6"/><text class="dg-t" x="500" y="440"><tspan x="500" dy="-1.2em">Small custom encoders, EN, HI, ZH</tspan><tspan x="500" dy="1.2em">(4 layers, width 384):</tspan><tspan x="500" dy="1.2em">masked LM, then mapped</tspan></text></g>
+          <g class="dg-n" data-node="out"><rect class="dg-box" x="830" y="203" width="190" height="70" rx="6"/><text class="dg-t" x="925" y="238"><tspan x="925" dy="-1.2em">Word neighbourhoods</tspan><tspan x="925" dy="1.2em">Verse margins</tspan><tspan x="925" dy="1.2em">3-D layout (display)</tspan></text></g>
+          <g class="dg-n" data-node="demo"><rect class="dg-box" x="830" y="360" width="190" height="44" rx="6"/><text class="dg-t" x="925" y="382"><tspan x="925" dy="0em">Parallax demo</tspan></text></g>
+          <path class="dg-line" d="M220,166 H259" marker-end="url(#sys-wide-arr)"/>
+          <path class="dg-line" d="M220,250 H259" marker-end="url(#sys-wide-arr)"/>
+          <path class="dg-line" d="M220,334 H259" marker-end="url(#sys-wide-arr)"/>
+          <path class="dg-line" d="M411,250 L438,266" marker-end="url(#sys-wide-arr)"/>
+          <path class="dg-line" d="M411,334 L438,318" marker-end="url(#sys-wide-arr)"/>
+          <path class="dg-line" d="M620,292 H638" marker-end="url(#sys-wide-arr)"/>
+          <path class="dg-line" d="M411,166 H638" marker-end="url(#sys-wide-arr)"/>
+          <path class="dg-line" d="M650,440 H720 V315" marker-end="url(#sys-wide-arr)"/>
+          <path class="dg-line" d="M800,238 H828" marker-end="url(#sys-wide-arr)"/>
+          <path class="dg-line" d="M680,76 H925 V201" marker-end="url(#sys-wide-arr)"/>
+          <path class="dg-line" d="M925,273 V358" marker-end="url(#sys-wide-arr)"/>
+          <text class="sys-edge" x="802" y="66" text-anchor="middle">sentence cosine</text>
+          </svg>
+        <svg class="sys-svg sys-tall" viewBox="0 0 360 576" role="img" aria-label="Overview of the system: corpora, word spaces, rotation, shared space and outputs" aria-describedby="sys-desc">
+          <defs><marker id="sys-tall-arr" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path class="dg-head" d="M0,0 L8,4 L0,8 z"/></marker></defs>
+          <g class="dg-n" data-node="en"><rect class="dg-box" x="8" y="10" width="108" height="60" rx="6"/><text class="dg-t" x="62" y="40"><tspan x="62" dy="-0.6em">English corpus</tspan><tspan x="62" dy="1.2em">(Wikipedia)</tspan></text></g>
+          <g class="dg-n" data-node="zhc"><rect class="dg-box" x="126" y="10" width="108" height="60" rx="6"/><text class="dg-t" x="180" y="40"><tspan x="180" dy="-1.2em">Chinese corpus</tspan><tspan x="180" dy="1.2em">(Wikipedia,</tspan><tspan x="180" dy="1.2em">jieba)</tspan></text></g>
+          <g class="dg-n" data-node="hic"><rect class="dg-box" x="244" y="10" width="108" height="60" rx="6"/><text class="dg-t" x="298" y="40"><tspan x="298" dy="-1.2em">Hindi corpus</tspan><tspan x="298" dy="1.2em">(Wikipedia +</tspan><tspan x="298" dy="1.2em">IndicCorp)</tspan></text></g>
+          <g class="dg-n" data-node="ens"><rect class="dg-box" x="8" y="90" width="108" height="44" rx="6"/><text class="dg-t" x="62" y="112"><tspan x="62" dy="-0.6em">English static</tspan><tspan x="62" dy="1.2em">space (300-d)</tspan></text></g>
+          <g class="dg-n" data-node="zhs"><rect class="dg-box" x="126" y="90" width="108" height="44" rx="6"/><text class="dg-t" x="180" y="112"><tspan x="180" dy="-0.6em">Chinese static</tspan><tspan x="180" dy="1.2em">space (300-d)</tspan></text></g>
+          <g class="dg-n" data-node="his"><rect class="dg-box" x="244" y="90" width="108" height="44" rx="6"/><text class="dg-t" x="298" y="112"><tspan x="298" dy="-0.6em">Hindi static</tspan><tspan x="298" dy="1.2em">space (300-d)</tspan></text></g>
+          <g class="dg-n" data-node="proc"><rect class="dg-box" x="140" y="160" width="212" height="44" rx="6"/><text class="dg-t" x="246" y="182"><tspan x="246" dy="-0.6em">Procrustes rotation W</tspan><tspan x="246" dy="1.2em">(MUSE seed dictionary)</tspan></text></g>
+          <g class="dg-key" data-node="shared"><rect class="dg-box" x="8" y="232" width="344" height="60" rx="6"/><text class="dg-t" x="180" y="262"><tspan x="180" dy="-0.6em">Frozen shared 300-d space</tspan><tspan x="180" dy="1.2em">(English coordinates)</tspan></text></g>
+          <g class="dg-n" data-node="tr"><rect class="dg-box" x="192" y="320" width="160" height="76" rx="6"/><text class="dg-t" x="272" y="358"><tspan x="272" dy="-1.8em">LaBSE / XLM-R</tspan><tspan x="272" dy="1.2em">(pretrained,</tspan><tspan x="272" dy="1.2em">multilingual; no</tspan><tspan x="272" dy="1.2em">rotation needed)</tspan></text></g>
+          <g class="dg-n" data-node="cust"><rect class="dg-box" x="8" y="320" width="160" height="76" rx="6"/><text class="dg-t" x="88" y="358"><tspan x="88" dy="-1.8em">Small custom encoders,</tspan><tspan x="88" dy="1.2em">EN, HI, ZH (4 layers,</tspan><tspan x="88" dy="1.2em">width 384): masked</tspan><tspan x="88" dy="1.2em">LM, then mapped</tspan></text></g>
+          <g class="dg-n" data-node="out"><rect class="dg-box" x="40" y="440" width="280" height="60" rx="6"/><text class="dg-t" x="180" y="470"><tspan x="180" dy="-1.2em">Word neighbourhoods</tspan><tspan x="180" dy="1.2em">Verse margins</tspan><tspan x="180" dy="1.2em">3-D layout (display)</tspan></text></g>
+          <g class="dg-n" data-node="demo"><rect class="dg-box" x="100" y="526" width="160" height="40" rx="6"/><text class="dg-t" x="180" y="546"><tspan x="180" dy="0em">Parallax demo</tspan></text></g>
+          <path class="dg-line" d="M62,70 V88" marker-end="url(#sys-tall-arr)"/>
+          <path class="dg-line" d="M180,70 V88" marker-end="url(#sys-tall-arr)"/>
+          <path class="dg-line" d="M298,70 V88" marker-end="url(#sys-tall-arr)"/>
+          <path class="dg-line" d="M180,134 V158" marker-end="url(#sys-tall-arr)"/>
+          <path class="dg-line" d="M298,134 V158" marker-end="url(#sys-tall-arr)"/>
+          <path class="dg-line" d="M246,204 V230" marker-end="url(#sys-tall-arr)"/>
+          <path class="dg-line" d="M62,134 V230" marker-end="url(#sys-tall-arr)"/>
+          <path class="dg-line" d="M88,320 V294" marker-end="url(#sys-tall-arr)"/>
+          <path class="dg-line" d="M180,292 V438" marker-end="url(#sys-tall-arr)"/>
+          <path class="dg-line" d="M300,396 V438" marker-end="url(#sys-tall-arr)"/>
+          <path class="dg-line" d="M180,500 V524" marker-end="url(#sys-tall-arr)"/>
+          <text class="sys-edge" x="294" y="418" text-anchor="end">sentence cosine</text>
+          </svg>
+      <figcaption>Each language's text trains its own word space, and a rotation learned from a bilingual dictionary turns the Chinese and Hindi spaces into English coordinates, so all words share one 300-d space. Small encoders map into that space, while LaBSE and XLM-R give sentence cosines directly. Word neighbourhoods, verse margins and a 3-D display come out the other end and feed the Parallax demo.</figcaption>
+    </figure>
+    <details class="sys-text"><summary>Text description</summary><p id="sys-desc">Flow diagram: English, Chinese and Hindi corpora train static spaces; the Chinese and Hindi spaces pass through a Procrustes rotation into a frozen shared 300-d space in English coordinates, which small custom encoders also map into; LaBSE and XLM-R feed sentence cosines directly; outputs are word neighbourhoods, verse margins and a 3-D display used by the Parallax demo.</p></details>
+    <div class="sys-more">
+      <details><summary>Compare the language pairs</summary><table><caption>Mean cosine distance in the aligned word space</caption><thead><tr><th scope="col">English with</th><th scope="col">Matched</th><th scope="col">Within-language reference</th></tr></thead><tbody id="lang-rows"></tbody></table></details>
+      <details><summary>Compare the small encoders</summary><p>How often each small encoder finds the right word first, on word pairs it never saw (worse of two runs; bar: 0.10).</p><ul class="enc" id="enc"></ul></details>
     </div>
   </section>
 
   <section class="chapter" id="report" aria-labelledby="report-title">
     <h2 id="report-title">Read the report</h2>
     <p>&ldquo;Cross-Lingual Embedding Drift in Translation&rdquo;: full method, data and limits.</p>
-    <p data-report-slot>Ask the team for the PDF.</p>
+    <p data-report-slot><a href="./report.pdf">Read the report (PDF)</a></p>
   </section>
 </main>
 <footer class="foot" data-static-footer><div class="wrap"><div class="foot-head"><span class="brand"><svg class="pmark" width="40" height="40" viewBox="0 0 64 64" role="img" aria-labelledby="pm2t"><title id="pm2t">Parallax mark</title><g stroke-linecap="round"><path class="pm-lens" fill="#dce5f0" d="M32 14.14 A20 20 0 0 1 32 49.86 A20 20 0 0 1 32 14.14"/><circle class="pm-a-s" stroke="#00539b" cx="23" cy="32" r="20" fill="none" stroke-width="4.5"/><circle class="pm-b-s" stroke="#5f6475" cx="41" cy="32" r="20" fill="none" stroke-width="4.5"/><line class="pm-l" stroke="#1f1f26" x1="25" y1="27" x2="39" y2="37" stroke-width="3"/><circle class="pm-a-f" fill="#00539b" cx="25" cy="27" r="6"/><circle class="pm-b-f" fill="#5f6475" cx="39" cy="37" r="6"/></g></svg><span class="brand-text" style="display:block;min-width:0;overflow-wrap:anywhere"><span class="brand-name" style="display:block">Parallax</span><span class="brand-sub" style="display:block">cross-lingual feel</span></span></span><span class="tagline">Tim Force &middot; Ananya Singh &middot; Yi (Cherry) Lian</span></div>

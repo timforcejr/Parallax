@@ -21,16 +21,16 @@ const GROUP = {
 };
 const COLLECTIONS = ['feel', 'good', 'bad'];                  // reader order
 const LANES = ['good', 'feel', 'bad'];                         // ruler order
-// the four contributed Hindi rows are ordinary entries of the collection their contributor meant them for (all
-// four were supplied as bad translations: main.tex Table hiexamples: 'poor translations'), drawn
+// the contributed Hindi rows are ordinary entries of the collection their contributor meant them for (all
+// were supplied as bad translations: main.tex Table hiexamples: 'poor translations'), drawn
 // as ordinary lane dots; they stay unranked and out of every statistic (no rank, no doc.ranking/baseline input).
 // Team names appear only in the footer tagline.
-const CONTRIB_GROUP = {'hi-contrib-a': 'bad', 'hi-contrib-b': 'bad', 'hi-contrib-c': 'bad', 'hi-contrib-d': 'bad'};
+const CONTRIB_GROUP = {'hi-contrib-a': 'bad', 'hi-contrib-b': 'bad', 'hi-contrib-c': 'bad'};
 // display sections carry no caveats; the About text is its own page (about.html), linked from the footer.
-// LaBSE cosines of the four contributed verbatim Hindi rows: the LaBSE scores in outputs/eval/ (2026-12-03; unranked, not scored
-// in any ranking or group statistic). Same constants as Fable 2. the reader and ruler show no
+// LaBSE cosines of the contributed verbatim Hindi rows (owner ruling 2026-12-08: row (d) dropped): the LaBSE scores in outputs/eval/ (2026-12-03; unranked, not scored
+// in any ranking or group statistic). Fable 2's constants without (d). the reader and ruler show no
 // status or origin disclaimer chips; disclaimers live once on about.html.
-const EXTRA_COS = {'hi-contrib-a': 0.797719, 'hi-contrib-b': 0.788572, 'hi-contrib-c': 0.905196, 'hi-contrib-d': 0.773559};
+const EXTRA_COS = {'hi-contrib-a': 0.797719, 'hi-contrib-b': 0.788572, 'hi-contrib-c': 0.905196};
 // from-scratch encoders mapped into the 300-d space: held-out P@1, minimum over two seeds.
 // Main shows the Chinese and Hindi pairs only (numbers unchanged). shown in Method step 3, foot 'right word first'.
 // hand-coded from docs/RESULTS.md §bar 0.10 = G-T2
@@ -416,15 +416,14 @@ function drawFindings() {
   const li = (cls, verdict, title, text, nums, points, c = {}) => {
     const x = el('li', null, cls);
     if (verdict) x.append(el('div', verdict, 'verdict'));
-    x.append(el('h3', title), el('p', text));
+    x.append(el('h3', title)); if (text) x.append(el('p', text));        // Main's cards carry no body sentence
     if (c.strip) {
-      const st = el('div', null, 'strip'); st.setAttribute('role', 'group'); st.setAttribute('aria-label', title + ': ' + c.key);
+      const st = el('div', null, 'strip'); st.setAttribute('role', 'group'); st.setAttribute('aria-label', title);
       for (const row of c.strip) {
         const r = el('div', null, 'strip-row'), d = el('span', null, 'sdots');
         for (const k of row.dots) d.append(el('i', null, 'sd ' + k));
         r.append(el('span', row.label, 'slab'), d, el('span', row.count, 'scount')); st.append(r);
       }
-      if (c.key) st.append(el('div', c.key, 'skey'));
       x.append(st);
     }
     // the per-language numbers and the nums line sit together in the closed details block (visuals first)
@@ -432,6 +431,10 @@ function drawFindings() {
     ul.append(x);
   };
   for (const c of state.findings.cards) li(c.cls, c.verdict, c.title, c.text, c.nums, c.points, c);
+  // one dot legend for the section, below the last card (generated: findings.json 'legend'), not a key per card
+  const key = $('#find-key'); key.replaceChildren();
+  for (const k of state.findings.legend || []) { const x = el('li'); x.append(el('i', null, 'sd ' + k.dot), el('span', k.text)); key.append(x); }
+  key.hidden = !key.children.length;
   const enc = $('#enc'); enc.replaceChildren();
   const max = Math.max(...ENC.map(e => e[1]));
   for (const [code, p1] of ENC) {

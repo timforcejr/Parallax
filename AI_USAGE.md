@@ -29,7 +29,7 @@ Hindi and Chinese data and examples, reviewed and approved results, and made eve
 
 ## Where AI-written text may remain
 
-Example sentences were drafted by an LLM and reviewed by native speakers; four Hindi examples were contributed by a native
+Example sentences were drafted by an LLM and reviewed by native speakers; three Hindi examples were contributed by a native
 speaker. Code comments, documentation and parts of the report were AI-drafted and edited by the project team.
 
 ## Limits

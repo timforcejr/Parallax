@@ -29,7 +29,8 @@ Rules (all case-insensitive unless noted)
 - scorer/: exactly the published scorer files (check_demo_publish.SCORER_PINS) with the onnx split into parts; every
   part matches shards.json, and the joined bytes match shards.json, SCORER_PINS and the artifact pin in
   outputs/eval/scorer_wint8_fidelity.json; pinned scorer and vendor files skip the content rules (they are verified by
-  sha256 instead);
+  sha256 instead); so does the class report, only at demo/designs/main/report.pdf (site: report.pdf) with exactly
+  check_demo_publish.REPORT_PDF_SHA256;
 - git (--git-tree): read with replace objects disabled; refs other than the main branch (and its origin copy) are
   refused, and every commit reachable from any ref is still scanned; commit identities must be the public one;
 - site: a repo tree is exported with its own src/export_static_site.py into a temp dir and that export is scanned by
@@ -328,6 +329,8 @@ def pinned_files(files, site_tree):
         b = files.get(r)
         if b is not None and _sha_bytes(b) == sha: pinned.add(r)
     vendor_prefix = '' if site_tree else SITE_SRC
+    rp = vendor_prefix + 'report.pdf'                  # the class report: exactly this path and cdp.REPORT_PDF_SHA256
+    if files.get(rp) is not None and _sha_bytes(files[rp]) == cdp.REPORT_PDF_SHA256: pinned.add(rp)
     for r, sha in cdp.VENDOR_PINS.items():
         b = files.get(vendor_prefix + r)
         if b is not None and _sha_bytes(b) == sha: pinned.add(vendor_prefix + r)

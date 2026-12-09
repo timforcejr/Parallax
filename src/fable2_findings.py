@@ -116,34 +116,49 @@ def build(view=VIEW, short=None):
     ]
     if short:
         out['cards'] = short_cards(out, data)      # no generated About lines; Main's About page has no caveats
+        out['legend'] = legend(out['cards'])       # one legend for the section, below the last card
+    return out
+
+
+# one legend under the last card instead of a key on every card. Meaning of each dot state per card; the
+# legend lists only the states the strips use, one line per state, naming the cards where the meaning differs.
+DOT_MEANING = {
+    'f-good': {'in': 'above the grey band where almost all random pairs fall', 'out': 'inside that random band'},
+    'f-bad': {'in': 'inside the range the faithful pairs span', 'above': 'inside the faithful range and above its middle score',
+              'out': 'below the faithful range'},
+    'f-feel': {'in': 'inside the range the faithful pairs span', 'above': 'above the faithful range', 'out': 'below the faithful range'},
+}
+CARD_NAME = {'f-good': 'first', 'f-bad': 'second', 'f-feel': 'third'}
+DOT_WORD = (('in', 'Filled dot'), ('above', 'Ringed dot'), ('out', 'Hollow dot'))
+
+
+def legend(cards):
+    """[{'dot': state, 'text': line}] covering every dot state used by the strips of `cards`, in DOT_WORD order."""
+    out = []
+    for state, word in DOT_WORD:
+        used = [c['cls'] for c in cards if any(state in row['dots'] for row in c.get('strip') or [])]
+        if not used: continue
+        groups = {}
+        for cls in used: groups.setdefault(DOT_MEANING[cls][state], []).append(CARD_NAME[cls])
+        if len(groups) == 1:
+            text = '%s: %s.' % (word, next(iter(groups)))
+        else:
+            text = '%s: %s.' % (word, '; '.join('%s (%s card%s)' % (m, ' and '.join(n), 's' if len(n) > 1 else '') for m, n in groups.items()))
+        out.append({'dot': state, 'text': text})
     return out
 
 
 def short_cards(out, data):
     """rewritten by: Main's
-    'What the ruler shows' cards. One plain sentence (two for f-bad) and the dot strip; no verdict chip, bullets or nums line.
+    'What the ruler shows' cards. title and dot strip only (no body sentence, no per-card key); no verdict chip, bullets or nums line.
     Every number comes from the data; the branches (all_clear, one/both/neither language above the middle faithful score, same/
     different lowest feel type) follow the plan's section 2."""
     P = out['pairs']
     real = {p: data[p]['baseline']['real'] for p, _ in PAIRS}
     n_rank = {p: P[p]['n_good'] + P[p]['n_bad'] for p, _ in PAIRS}
     above = {p: round(real[p]['frac_good_above_p95'] * P[p]['n_good'] + real[p]['frac_bad_above_p95'] * P[p]['n_bad']) for p, _ in PAIRS}
-    all_clear = all(real[p]['frac_good_above_p95'] == 1.0 and real[p]['frac_bad_above_p95'] == 1.0 for p, _ in PAIRS)
-    counts = ' and '.join('%d of %d in %s' % (above[p], n_rank[p], name) for p, name in PAIRS)
-    good_text = ('Every pair we ranked scores above almost all random pairings: ' if all_clear else
-                 'Most pairs we ranked score above almost all random pairings: ') + counts + '.'
-    # per language, how many off rows fall inside the faithful range (the
-    # overlap) and how many beat the middle faithful score (the pre-registered headline count, unchanged)
-    def overlap(i, p, name):
-        q = P[p]; k_in, k_up, n = q['n_bad_in_good_range'], q['n_bad_above_median_good'], q['n_bad']
-        return '%s %s %s%s, %s above%s' % ('In' if i == 0 else 'in', name, '%d of %d' % (k_in, n) if k_in else 'none of %d' % n,
-                                          ' fall inside the faithful range' if i == 0 else '', k_up if k_up else 'none', ' its middle' if i == 0 else '')
-    bad_text = 'Subtly wrong translations score lower on average, but the ruler only weakly separates them. ' + '; '.join(
-        overlap(i, p, name) for i, (p, name) in enumerate(PAIRS)) + '.'
-    low = {p: P[p]['lowest']['type'] for p, _ in PAIRS}
-    feel_text = 'Some feel changes score like faithful translations and some fall below them; ' + (
-        'the %s example scores lowest in both languages.' % low['zh'] if low['zh'] == low['hi'] else
-        'the lowest-scoring example is the %s one in Chinese and the %s one in Hindi.' % (low['zh'], low['hi']))
+    # the cards carry no body sentence (title, strips and count lines only); the three generated sentences
+    # ("Every pair we ranked ...", "Subtly wrong translations ...", "Some feel changes ...") were removed, so 'text' is None.
     # one dot strip per language (data-generated): filled = above the random band / above the middle faithful score / inside
     # the faithful range
     strip_good = [{'label': name, 'dots': ['in'] * above[p] + ['out'] * (n_rank[p] - above[p]),
@@ -158,15 +173,15 @@ def short_cards(out, data):
     strip_feel = [{'label': name, 'dots': ['out'] * len(P[p]['feel']['below']) + ['in'] * len(P[p]['feel']['inside']) + ['above'] * len(P[p]['feel']['above']),
                    'count': '%d of %d within the faithful range' % (len(P[p]['feel']['inside']), P[p]['n_feel'])} for p, name in PAIRS]
     return [
-        {'cls': 'f-good', 'verdict': None, 'title': 'Real translations stand out from random pairs', 'text': good_text,
+        {'cls': 'f-good', 'verdict': None, 'title': 'Real translations stand out from random pairs', 'text': None,
          'points': [], 'nums': None,
-         'strip': strip_good, 'key': 'filled dot = scores above the grey band where almost all random pairs fall'},
-        {'cls': 'f-bad', 'verdict': None, 'title': 'Subtle mistakes: only weakly told apart', 'text': bad_text,
+         'strip': strip_good},
+        {'cls': 'f-bad', 'verdict': None, 'title': 'Subtle mistakes: only weakly told apart', 'text': None,
          'points': [], 'nums': None,
-         'strip': strip_bad, 'key': 'filled dot = inside the range the faithful pairs span; ringed = also above the middle faithful score; hollow = below it'},
-        {'cls': 'f-feel', 'verdict': None, 'title': 'Changes in feel: some show, some hide', 'text': feel_text,
+         'strip': strip_bad},
+        {'cls': 'f-feel', 'verdict': None, 'title': 'Changes in feel: some show, some hide', 'text': None,
          'points': [], 'nums': None,
-         'strip': strip_feel, 'key': 'filled dot = within the range the faithful pairs span; hollow = below it'},
+         'strip': strip_feel},
     ]
 
 
